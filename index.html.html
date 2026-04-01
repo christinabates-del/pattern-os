@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern OS  -  CEO Pitch</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&display=swap');
+
+/* ── EXACT PATTERN BRAND ── */
+:root {
+  --black:   #050508;
+  --navy:    #050508;
+  --blue:    #1D8EFF;
+  --blue-lo: rgba(29,142,255,0.08);
+  --blue-mid:rgba(29,142,255,0.18);
+  --white:   #FFFFFF;
+  --grey:    #8A8F98;
+  --lgrey:   #B0B6C0;
+  --red:     #FF3355;
+  --green:   #00C980;
+  --gold:    #F5B800;
+  --card:    rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+  --violet:  #7B2FFF;
+  --grad:    linear-gradient(90deg,#1D8EFF,#7B2FFF);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  background:var(--black);
+  font-family:'Outfit',sans-serif;
+  color:var(--white);
+  overflow:hidden;
+  height:100vh; width:100vw;
+  cursor:none;
+}
+
+/* cursor */
+#cur{position:fixed;width:6px;height:6px;background:var(--blue);border-radius:50%;pointer-events:none;z-index:9999;mix-blend-mode:screen;}
+
+/* grid */
+.grid{position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.02)1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02)1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* ambient */
+.amb{position:fixed;border-radius:50%;filter:blur(100px);pointer-events:none;z-index:0;opacity:0;transition:opacity 1.5s;}
+#a1{width:800px;height:800px;background:rgba(29,142,255,.06);top:-300px;left:-300px;}
+#a2{width:600px;height:600px;background:rgba(29,142,255,.04);bottom:-200px;right:-200px;}
+
+/* scanline */
+.scan{position:fixed;top:0;left:0;width:100%;height:2px;background:linear-gradient(transparent,rgba(29,142,255,.05),transparent);animation:sc 8s linear infinite;pointer-events:none;z-index:50;}
+@keyframes sc{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+
+/* flash */
+#fl{position:fixed;inset:0;background:var(--blue);opacity:0;pointer-events:none;z-index:200;transition:opacity .1s;}
+
+/* progress */
+#pg{position:fixed;bottom:0;left:0;height:2px;background:var(--grad);z-index:100;transition:width .4s ease;box-shadow:0 0 10px rgba(29,142,255,.7);}
+
+/* logo */
+.logo{position:fixed;top:26px;left:40px;z-index:100;display:flex;align-items:center;gap:8px;}
+.logo svg{width:20px;height:20px;}
+.logo-txt{font-size:14px;font-weight:700;letter-spacing:.08em;color:rgba(255,255,255,.8);}
+
+/* counter */
+#ct{position:fixed;top:26px;right:40px;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.22em;color:var(--grey);z-index:100;}
+
+/* nav dots */
+#dots{position:fixed;left:34px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:100;}
+.dot{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.12);cursor:pointer;transition:all .3s;}
+.dot.on{background:var(--grad);box-shadow:0 0 6px rgba(123,47,255,.6);transform:scale(1.7);}
+
+/* controls */
+#ctrl{position:fixed;bottom:52px;right:36px;display:flex;flex-direction:column;gap:8px;z-index:100;}
+.btn{width:40px;height:40px;border-radius:50%;border:1px solid rgba(29,142,255,.22);background:rgba(7,10,18,.9);color:var(--blue);font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;backdrop-filter:blur(8px);}
+.btn:hover{background:rgba(29,142,255,.1);border-color:var(--blue);transform:scale(1.08);}
+.btn-play{width:48px;height:48px;font-size:17px;}
+
+/* narration */
+#nar{position:fixed;bottom:0;left:0;right:0;width:100%;background:rgba(0,0,0,.92);border-top:1px solid rgba(255,255,255,.07);border-radius:0;padding:10px 80px 10px 70px;z-index:100;backdrop-filter:blur(16px);text-align:left;display:flex;align-items:center;gap:12px;}
+.nar-lbl{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.24em;color:var(--blue);text-transform:uppercase;margin-bottom:4px;}
+.nar-txt{font-size:13.5px;line-height:1.65;color:rgba(255,255,255,.5);font-style:italic;}
+
+/* scenes */
+.scene{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;z-index:1;transition:opacity .65s cubic-bezier(.4,0,.2,1);}
+.scene.on{opacity:1;pointer-events:all;}
+.si{width:100%;max-width:940px;padding:64px 60px 80px;text-align:center;position:relative;}
+
+/* type */
+.tag{display:inline-block;font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.22em;color:var(--grey);text-transform:uppercase;border:none;padding:0;margin-bottom:14px;opacity:0;transition:opacity .45s .05s;}
+.scene.on .tag{opacity:1;}
+
+.h1{font-size:clamp(44px,7vw,82px);font-weight:900;line-height:.95;letter-spacing:-.025em;color:var(--white);opacity:0;transform:translateY(28px);transition:all .7s cubic-bezier(.2,0,0,1);}
+.scene.on .h1{opacity:1;transform:none;}
+.h1 .b{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.h1 .d{color:rgba(255,255,255,.32);}
+.h1 .r{color:var(--red);}
+
+.h2{font-size:clamp(22px,3.5vw,42px);font-weight:400;line-height:1.15;letter-spacing:-.01em;color:var(--grey);margin-top:8px;opacity:0;transform:translateY(20px);transition:all .7s .12s cubic-bezier(.2,0,0,1);}
+.scene.on .h2{opacity:1;transform:none;}
+.h2 .w{color:var(--white);font-weight:700;}
+.h2 .b{color:var(--blue);}
+
+.body{font-size:16.5px;line-height:1.75;font-weight:300;color:rgba(255,255,255,.55);max-width:600px;margin:20px auto 0;opacity:0;transform:translateY(14px);transition:all .7s .26s cubic-bezier(.2,0,0,1);}
+.scene.on .body{opacity:1;transform:none;}
+.body strong{color:var(--white);font-weight:600;}
+
+.rule{width:44px;height:1px;background:var(--blue);margin:20px auto;opacity:0;transition:opacity .5s .1s,width .6s .1s;}
+.scene.on .rule{opacity:.6;width:90px;}
+
+.vl{width:1px;height:64px;background:linear-gradient(to bottom,transparent,var(--blue),transparent);margin:16px auto;opacity:0;transition:opacity .6s .18s;}
+.scene.on .vl{opacity:.45;}
+
+/* ── STAT ── */
+.stat{display:inline-flex;align-items:baseline;gap:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:20px 38px;margin:24px auto;opacity:0;transition:opacity .7s .32s;}
+.scene.on .stat{opacity:1;}
+.stat-n{font-size:76px;font-weight:900;letter-spacing:-.04em;color:var(--red);line-height:1;}
+.stat-l{font-size:15px;font-weight:400;color:rgba(255,255,255,.4);max-width:160px;text-align:left;line-height:1.5;}
+
+/* ── PILLARS ── */
+.pillars{display:flex;gap:14px;margin-top:32px;justify-content:center;}
+.pillar{flex:1;max-width:260px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:24px 20px;text-align:left;opacity:0;transform:translateY(24px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .pillar:nth-child(1){opacity:1;transform:none;transition-delay:.22s;}
+.scene.on .pillar:nth-child(2){opacity:1;transform:none;transition-delay:.37s;}
+.scene.on .pillar:nth-child(3){opacity:1;transform:none;transition-delay:.52s;}
+.p-num{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.15em;color:var(--grey);margin-bottom:10px;}
+.p-icon{font-size:20px;margin-bottom:9px;}
+.p-title{font-size:15px;font-weight:600;color:var(--white);letter-spacing:-.01em;margin-bottom:8px;}
+.p-body{font-size:14.5px;color:rgba(255,255,255,.48);line-height:1.65;}
+.p-data{margin-top:12px;font-size:12px;font-family:'Inter',sans-serif;color:var(--grey);line-height:1.5;border-top:1px solid rgba(255,255,255,.06);padding-top:10px;}
+
+/* ── TAM MATH ── */
+.tam-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:28px;}
+.tam-cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:22px 20px;text-align:left;opacity:0;transform:scale(.95);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .tam-cell:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.scene.on .tam-cell:nth-child(2){opacity:1;transform:none;transition-delay:.3s;}
+.scene.on .tam-cell:nth-child(3){opacity:1;transform:none;transition-delay:.42s;}
+.tam-label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);font-weight:500;margin-bottom:10px;}
+.tam-num{font-size:36px;font-weight:900;letter-spacing:-.03em;line-height:1;margin-bottom:6px;}
+.tam-num.g{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tam-num.b{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.tam-num.w{color:rgba(255,255,255,.9);}
+.tam-desc{font-size:14px;color:rgba(255,255,255,.42);line-height:1.6;}
+.tam-note{font-size:12px;color:rgba(255,255,255,.22);margin-top:8px;}
+
+/* revenue model row */
+.rev-row{display:flex;gap:14px;margin-top:24px;align-items:stretch;}
+.rev-cell{flex:1;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 18px;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .rev-cell:nth-child(1){opacity:1;transform:none;transition-delay:.2s;}
+.scene.on .rev-cell:nth-child(2){opacity:1;transform:none;transition-delay:.35s;}
+.scene.on .rev-cell:nth-child(3){opacity:1;transform:none;transition-delay:.5s;}
+.rev-label{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);margin-bottom:6px;}
+.rev-big{font-size:28px;font-weight:900;letter-spacing:-.02em;color:var(--blue);margin-bottom:4px;}
+.rev-desc{font-size:13.5px;color:rgba(255,255,255,.38);line-height:1.5;}
+
+/* why now */
+.now-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:760px;margin-left:auto;margin-right:auto;}
+.now-cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:20px 20px;text-align:left;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .now-cell:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.scene.on .now-cell:nth-child(2){opacity:1;transform:none;transition-delay:.3s;}
+.scene.on .now-cell:nth-child(3){opacity:1;transform:none;transition-delay:.42s;}
+.scene.on .now-cell:nth-child(4){opacity:1;transform:none;transition-delay:.54s;}
+.now-icon{font-size:20px;margin-bottom:9px;}
+.now-title{font-size:15px;font-weight:600;color:var(--white);letter-spacing:-.01em;margin-bottom:6px;}
+.now-body{font-size:14.5px;color:rgba(255,255,255,.42);line-height:1.6;}
+
+/* caps */
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;max-width:780px;margin-left:auto;margin-right:auto;}
+.cap{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:18px 20px;text-align:left;opacity:0;transform:scale(.96);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .cap:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.scene.on .cap:nth-child(2){opacity:1;transform:none;transition-delay:.3s;}
+.scene.on .cap:nth-child(3){opacity:1;transform:none;transition-delay:.42s;}
+.scene.on .cap:nth-child(4){opacity:1;transform:none;transition-delay:.54s;}
+.cap-icon{font-size:20px;margin-bottom:8px;}
+.cap-title{font-size:13px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;}
+.cap-body{font-size:14.5px;color:rgba(255,255,255,.42);line-height:1.55;}
+
+/* contrast */
+.contrast{display:flex;gap:18px;margin-top:28px;}
+.col{flex:1;border-radius:8px;padding:20px 18px;opacity:0;transition:all .65s cubic-bezier(.2,0,0,1);}
+.col.old{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);transform:translateX(-20px);transition-delay:.2s;}
+.col.new{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);transform:translateX(20px);transition-delay:.34s;}
+.scene.on .col{opacity:1;transform:none;}
+.col-lbl{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:11px;}
+.col.old .col-lbl{color:var(--grey);}
+.col.new .col-lbl{color:var(--blue);}
+.col-item{font-size:14.5px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.4);display:flex;align-items:center;gap:8px;}
+.col.new .col-item{color:rgba(255,255,255,.78);}
+.col-item:last-child{border-bottom:none;}
+
+/* Pi frame */
+.pi-row{display:flex;gap:18px;margin-top:28px;align-items:stretch;}
+.pi-box{flex:1;border-radius:8px;padding:22px 20px;opacity:0;transition:all .65s cubic-bezier(.2,0,0,1);}
+.pi-box.pi{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);transform:translateX(-20px);transition-delay:.2s;}
+.pi-box.os{background:rgba(29,142,255,.05);border:1px solid rgba(29,142,255,.15);transform:translateX(20px);transition-delay:.34s;}
+.scene.on .pi-box{opacity:1;transform:none;}
+.pi-badge{display:inline-block;font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-radius:3px;padding:3px 8px;margin-bottom:12px;}
+.pi-box.pi .pi-badge{color:var(--grey);border:1px solid rgba(255,255,255,.1);background:transparent;}
+.pi-box.os .pi-badge{color:var(--blue);border:1px solid rgba(29,142,255,.3);background:rgba(29,142,255,.08);}
+.pi-title{font-size:22px;font-weight:700;letter-spacing:-.02em;margin-bottom:10px;}
+.pi-box.pi .pi-title{color:var(--white);}
+.pi-box.os .pi-title{color:var(--blue);}
+.pi-body{font-size:15px;color:rgba(255,255,255,.45);line-height:1.65;}
+.pi-feat{margin-top:12px;font-size:14px;color:rgba(255,255,255,.3);line-height:1.8;}
+.pi-feat span{display:block;padding:2px 0;}
+
+/* ladder */
+.ladder{display:flex;flex-direction:column;gap:10px;margin-top:24px;max-width:580px;margin-left:auto;margin-right:auto;}
+.rung{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:14px 20px;opacity:0;transform:translateX(-28px);}
+.scene.on .rung:nth-child(1){opacity:1;transform:none;transition:all .6s .18s cubic-bezier(.2,0,0,1);}
+.scene.on .rung:nth-child(2){opacity:1;transform:none;transition:all .6s .34s cubic-bezier(.2,0,0,1);}
+.scene.on .rung:nth-child(3){opacity:1;transform:none;transition:all .6s .5s cubic-bezier(.2,0,0,1);}
+.rung-b{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:var(--grey);flex-shrink:0;}
+.rung-t{font-size:15px;color:rgba(255,255,255,.62);line-height:1.45;}
+.rung-t strong{color:var(--white);}
+
+/* ── MARGIN COMPARISON ── */
+.margin-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:800px;margin-left:auto;margin-right:auto;}
+.margin-col{border-radius:8px;padding:24px 22px;opacity:0;transform:translateY(18px);transition:all .65s cubic-bezier(.2,0,0,1);}
+.margin-col.core{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);transition-delay:.18s;}
+.margin-col.os{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition-delay:.34s;}
+.scene.on .margin-col{opacity:1;transform:none;}
+.mc-badge{display:inline-block;font-size:12px;letter-spacing:.18em;text-transform:uppercase;padding:0;margin-bottom:10px;color:var(--grey);}
+..margin-col.core .mc-badge{border:none;}
+.margin-col.os .mc-badge{color:var(--blue);border:1px solid rgba(29,142,255,.28);background:rgba(29,142,255,.06);}
+.mc-title{font-size:18px;font-weight:800;letter-spacing:-.01em;margin-bottom:14px;}
+.margin-col.core .mc-title{color:var(--lgrey);}
+.margin-col.os .mc-title{color:var(--blue);}
+.mc-row{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.mc-row:last-child{border-bottom:none;}
+.mc-key{font-size:14px;color:rgba(255,255,255,.38);}
+.mc-val{font-size:14px;font-weight:700;}
+.margin-col.core .mc-val{color:rgba(255,255,255,.6);}
+.margin-col.os .mc-val{color:var(--blue);}
+.mc-val.red{color:var(--red)!important;}
+.mc-val.green{color:var(--green)!important;}
+.mc-insight{margin-top:12px;font-size:13px;color:rgba(255,255,255,.28);line-height:1.6;border-top:1px solid rgba(255,255,255,.06);padding-top:10px;}
+
+/* pricing tiers */
+.pricing-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:20px;}
+.price-cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:18px 16px;text-align:center;opacity:0;transform:translateY(14px);transition:all .55s cubic-bezier(.2,0,0,1);}
+.scene.on .price-cell:nth-child(1){opacity:1;transform:none;transition-delay:.5s;}
+.scene.on .price-cell:nth-child(2){opacity:1;transform:none;transition-delay:.62s;}
+.scene.on .price-cell:nth-child(3){opacity:1;transform:none;transition-delay:.74s;}
+.price-tier{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--grey);font-weight:500;margin-bottom:8px;}
+.price-num{font-size:22px;font-weight:900;color:var(--blue);letter-spacing:-.02em;}
+.price-unit{font-size:12px;color:rgba(255,255,255,.3);margin-top:3px;}
+.price-desc{font-size:13px;color:rgba(255,255,255,.3);margin-top:6px;line-height:1.5;}
+
+/* ── ECOM EQUATION ── */
+.eq-wrap{margin-top:28px;}
+.eq-formula{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.eq-pill{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:8px 14px;opacity:0;transition:all .5s cubic-bezier(.2,0,0,1);}
+.scene.on .eq-pill:nth-child(1){opacity:1;transition-delay:.1s;}
+.scene.on .eq-pill:nth-child(2){opacity:1;transition-delay:.18s;}
+.scene.on .eq-pill:nth-child(3){opacity:1;transition-delay:.26s;}
+.scene.on .eq-pill:nth-child(4){opacity:1;transition-delay:.34s;}
+.scene.on .eq-pill:nth-child(5){opacity:1;transition-delay:.42s;}
+.scene.on .eq-pill:nth-child(6){opacity:1;transition-delay:.5s;}
+.scene.on .eq-pill:nth-child(7){opacity:1;transition-delay:.58s;}
+.eq-op{font-size:18px;font-weight:300;color:var(--grey);}
+.eq-label{font-size:15px;font-weight:700;color:var(--blue);}
+.eq-result{background:rgba(29,142,255,.1);border-color:rgba(29,142,255,.4);}
+.eq-result .eq-label{color:var(--white);}
+
+.eq-modules{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;}
+.eq-col{background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.06);border-radius:6px;padding:18px 16px;opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .eq-col:nth-child(1){opacity:1;transform:none;transition-delay:.6s;}
+.scene.on .eq-col:nth-child(2){opacity:1;transform:none;transition-delay:.72s;}
+.scene.on .eq-col:nth-child(3){opacity:1;transform:none;transition-delay:.84s;}
+.scene.on .eq-col:nth-child(4){opacity:1;transform:none;transition-delay:.96s;}
+.eq-col-title{font-size:12px;font-weight:600;color:var(--grey);letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06);}
+.eq-module{font-size:13.5px;color:rgba(255,255,255,.45);padding:4px 0;display:flex;align-items:center;gap:8px;line-height:1.4;}
+.eq-module::before{content:'';width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.25);flex-shrink:0;margin-top:1px;}
+.eq-phase{display:inline-block;font-size:10px;letter-spacing:.12em;color:var(--grey);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:1px 4px;margin-left:4px;vertical-align:middle;opacity:.7;}
+
+/* data moat */
+.moat-row{display:flex;gap:14px;margin-top:28px;align-items:stretch;}
+.moat-cell{flex:1;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:22px 20px;opacity:0;transform:translateY(16px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .moat-cell:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.scene.on .moat-cell:nth-child(2){opacity:1;transform:none;transition-delay:.32s;}
+.scene.on .moat-cell:nth-child(3){opacity:1;transform:none;transition-delay:.46s;}
+.moat-icon{font-size:22px;margin-bottom:10px;}
+.moat-title{font-size:15px;font-weight:600;color:var(--white);letter-spacing:-.01em;margin-bottom:8px;}
+.moat-body{font-size:14.5px;color:rgba(255,255,255,.46);line-height:1.65;}
+.moat-num{font-size:32px;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.03em;margin-top:12px;line-height:1;}
+.moat-num-label{font-size:12px;color:rgba(255,255,255,.25);font-family:'Inter',sans-serif;letter-spacing:.12em;}
+
+.scene.on .rev-bar-wrap{opacity:1!important;transform:none!important;}
+/* ask */
+.ask-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px;max-width:700px;margin-left:auto;margin-right:auto;}
+.ask-cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:6px;padding:22px 20px;text-align:left;opacity:0;transform:translateY(18px);transition:all .6s cubic-bezier(.2,0,0,1);}
+.scene.on .ask-cell:nth-child(1){opacity:1;transform:none;transition-delay:.18s;}
+.scene.on .ask-cell:nth-child(2){opacity:1;transform:none;transition-delay:.3s;}
+.scene.on .ask-cell:nth-child(3){opacity:1;transform:none;transition-delay:.42s;}
+.scene.on .ask-cell:nth-child(4){opacity:1;transform:none;transition-delay:.54s;}
+.ask-icon{font-size:18px;margin-bottom:8px;}
+.ask-title{font-size:15px;font-weight:600;color:var(--white);margin-bottom:6px;letter-spacing:-.01em;}
+.ask-body{font-size:14px;color:rgba(255,255,255,.42);line-height:1.6;}
+
+/* final */
+.final-txt{font-size:clamp(28px,4.2vw,54px);font-weight:800;line-height:1.15;letter-spacing:-.015em;opacity:0;transform:scale(.96);transition:all .85s cubic-bezier(.2,0,0,1);}
+.scene.on .final-txt{opacity:1;transform:none;}
+.os-name{font-size:26px;font-weight:800;letter-spacing:.04em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0;transition:opacity .7s .4s;margin-top:6px;}
+.scene.on .os-name{opacity:1;}
+.final-sub{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:.25em;color:var(--blue);text-transform:uppercase;margin-top:14px;opacity:0;transition:opacity .7s .55s;}
+.scene.on .final-sub{opacity:1;}
+
+@media(max-width:700px){
+  .pillars,.caps,.contrast,.rev-row,.pi-row,.now-grid,.ask-grid,.tam-grid{flex-direction:column;grid-template-columns:1fr;}
+  .si{padding:72px 22px;}
+  #nar{bottom:58px;}
+}
+
+
+.scene.on .os-intro-block{opacity:1!important;}
+/* ── MUSIC PLAYER ── */
+#music-panel{
+  position:fixed;top:26px;left:50%;transform:translateX(-50%);
+  z-index:100;
+  display:flex;align-items:center;gap:10px;
+  background:rgba(7,10,18,.88);
+  border:1px solid rgba(29,142,255,.18);
+  border-radius:20px;
+  padding:7px 16px 7px 12px;
+  backdrop-filter:blur(12px);
+  font-family:'Inter',sans-serif;
+  font-size:11px;
+  color:var(--grey);
+  opacity:.6;
+  transition:opacity .3s;
+  cursor:default;
+}
+#music-panel:hover{opacity:1;}
+.mp-btn{background:none;border:none;color:var(--blue);font-size:15px;cursor:pointer;padding:0 2px;line-height:1;transition:transform .15s;}
+.mp-btn:hover{transform:scale(1.2);}
+#mp-label{letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.28);max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+#mp-vol{
+  -webkit-appearance:none;appearance:none;
+  width:56px;height:3px;
+  background:linear-gradient(to right,var(--blue) 30%,rgba(255,255,255,.12) 30%);
+  border-radius:2px;cursor:pointer;outline:none;
+}
+#mp-vol::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:10px;border-radius:50%;background:var(--blue);cursor:pointer;margin-top:-3.5px;}
+#mp-vol::-webkit-slider-runnable-track{height:3px;border-radius:2px;}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+
+<!-- Music Player -->
+<div id="music-panel">
+  <button class="mp-btn" id="mpBtn" title="Play music" onclick="mpToggle()">&#9654;</button>
+  <span id="mp-label">Drop MP3 to add music</span>
+  <input type="range" id="mp-vol" min="0" max="1" step="0.01" value="0.18" oninput="mpVol(this.value)" title="Music volume">
+  <label style="cursor:pointer;color:var(--blue);font-size:13px;" title="Load an MP3 file">
+    &#128190;
+    <input type="file" accept="audio/*" style="display:none;" onchange="mpLoad(this)">
+  </label>
+</div>
+<audio id="bgMusic" loop style="display:none;"></audio>
+
+<div class="grid"></div>
+<div class="amb" id="a1"></div>
+<div class="amb" id="a2"></div>
+<div class="scan"></div>
+<div id="fl"></div>
+<div id="pg"></div>
+
+<!-- Pattern logo -->
+<div class="logo" style="top:22px;">
+  <img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAFBBkUDASIAAhEBAxEB/8QAHAABAAIDAQEBAAAAAAAAAAAAAAEHBQYIBAMC/8QAThAAAQMCAgQGCwwJBQEBAQEAAAECAwQFBhEHITFBEjZRYXGyEyIycnSBkaGxwdEUFSMzQlJUVWKSk7MWNFNzgpSiwvAXJDVD4dJjZPH/xAAcAQEAAQUBAQAAAAAAAAAAAAAABwECBAUGAwj/xABGEQACAQICBAkJBAkFAQEBAQAAAQMCBAURBiExURITQWFxcpGxwSIyMzQ1gaHR8AcUF1IVFkJDU4Ky0uEjVJKiwuJiJPH/2gAMAwEAAhEDEQA/AOMgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADJ4aslfiC6R2+3xcJ7tb3r3Mbd7nLuQYasdfiC6R2+3xcJ7tb3r3Mbd7nLyHQuEMOUGGrW2jo28J7slmmcnbSu5V5E5E3eVTosBwGTEpOHXqjW17+ZfWo0ONY1Rh9HAp1yPYt3O/rWfPCWFbVhy3x09LAySfbLUvYnDe7lz3JyJu8548c4LtuI6ByMiipq9iZxVDWZZr812W1q+bcbUQShVh9tVb/d3QuBlll9cvPtI6ovrimfj1W+Fv+u45Zu9urLTcJaCvgdDURLk5q+lOVF5TyHRmPcI0WKLfwX8GGuiRewVGWz7LuVq+bahz9eLbW2m4y0FfA6GeJcnNXfyKi70XlIqxvA5cMk30PY/B8/eSVg+MR4hHurW1eK5u48gANEbkAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA23RTb6W4Ypyq4mytggdM1rkzRXI5qJmn8WZc5UWhjjTUeBP67C3SYNCI6acM4SWt1PM1F63xgCgKdiYxBgseW6lr8L1y1ETXPggfNE/LW1zWqupfFkZ0xuK+K918Cm6imJiEdMlrJTWs06X3HpG8qlkc/AA+eTeAAAAAAAAAHtsVNHWXuhpJs+xzVEcb8tuSuRFL+poIaaBkFPEyKJiZNY1MkRCh8KcaLV4ZF10L8QlH7P46eImry15pZ82RiXO1AAEhox0QfKqp4KqnfT1MTJYnpk5jkzRUPqBVSqk01mi5HPd3p2Ul2rKWPNWQzvjbnyI5U9R5TIYl4x3PwuXrqY8+crmlUzV0rYm+82C2AAHgVAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABlMM2K4Yhusdvt8fCeut717mNu9zl5BhixXDEN1Zb7fHwnLre9e5jbvc5eQ6Gwjhy34atbaKiZwnrks0zk7aV3KvNyJuOiwHAa8Sr4deqNbXv5l9ajQ43jdGH0cCjXI9i3c7+tZGEMOUGGrU2iom8J7slmmcnbSu5V5uRN3lMyASvDDRDQo41klsRGMstc1bkkebe1ggkg9S1A1vHeEqLFFu4D+DDWxIvYKjLZ9l3K1fMbIEPG4t47mNxSrOlmRbzyW8ikjeTRy1eLbW2i4y0FwgdDPEuStXYqblRd6LynjOjcd4TosUW7scnBhrYkXsFQia2r81eVqnP8AerXW2e4y2+4QrDPGutF2Km5UXei8pEuOYHLhkma1xvY/B8/eSbhGMR4hHk9Va2rxXN3HiABoTcgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAG76GONNR4E/rsLdKi0McaajwJ/XYW6THoV7LXWZqLz0oCgKdcYxBjcV8V7r4FN1FMkY3FfFe6+BTdRTHvfV5Oq+49KPORz8AD52N4AAAAAAAAAZPCnGi1eGRddC/EKDwpxotXhkXXQvxCVPs/8AVpusu4w7nagACQEeCIABUuRQOJeMdz8Ll66mPMhiXjHc/C5eupjz5yvPWJOl95sFsAAMcqAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADK4YsNwxFdWUFvjzcuuSRe5jbvc5f8AMxhew3DEV1ZQUEearrkkXuY273Kv+ZnQ+EsO2/DVqbQ0LM3Lks0zk7aV3KvqTcdFgOA14lXw69Ua2vfzLxfIaDG8cow+jgUa5HsW7nZ+cJYdt+GrU2iomZuXXNM5O2ldyrzcibjMhQSvDDRDQo41klsRGMstc1bkkebe1kAA9UWAgkgFyAQBAXIKa5jjClDii3dimRIquNFWnqETWxeReVq8hsakHlcW8dxG4pVnS+Q94J5IK1JG8mjly92uus1ylt9whWKeNdabnJuVF3op4jo/HGFaHE9t7DMiRVUaKtPUImti8i8rV3oc/Xy1V1luUtvuEKxTRr4nJuci70UiXHcCkwyTNa43sfg+fvJMwjF47+jJ6q1tXiubuPCADQG5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAN30McaajwJ/XYW6VFoY401HgT+uwt0mPQr2WuszUXnpQFAU64xiDG4r4r3XwKbqKZIxuK+K918Cm6imPe+rydV9x6Uecjn4AHzsbwAAAAAAAAAyeFONFq8Mi66F+IUHhTjRavDIuuhfiEqfZ/wCrTdZdxh3O1AAEgI8EQACpcigcS8Y7n4XL11MeZDEvGO5+Fy9dTHnzleesSdL7zYLYAAY5UAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGWwtYLhiO6soKCPNV1ySO7mJu9yr/mYwrYLhiO6soKCPXtkkXuYm/OX2bzofCeHrfhu1MoaFmvbLK5O2ldyr6k3HR4DgNeI18OvVGtr38y8XyHP45jlGH0cCjXI9i3c78ERhPD1vw3am0NCzNVyWaVydtK7lX1JuMwAStDDRDQo41klsRGEstc1bkkebe1kKAoPQtRAAKoqCCSAXIBAEBcgpBKkFS4Gm6XLLTXPCVTVujalVQs7LFJlrRE7pvQqZ+PI3IrTTJi2mp7dLh2ikSSqnySoVq6ombeD3y8nJ4jU47LBHYScfsaaXO+TLnz+ZtMIjmrvI+J2p5+7lKaABCxKwAAAAAAAAAAAAAAAAAAAAAANg0d0lPXY1tlNVRpJC6VXOYqZovBarkz5s0Q9raFzzURLbU0u15HnNIoo6q3yJvsMbDaLtNG2WK11sjHJm1zadyoqcy5H695L19UXD+Wf7DplQSCtBYuWZ9i+Zyf6zyfw12nM3vJevqi4fyz/AGD3kvX1RcP5Z/sOmQV/UWH+M+xfMr+s0n8NdpzDVW240kXZaqgqoI88uFJC5qZ9KoeQ6hr6SCuopqOqjbJDMxWPaqZ5opy+qZKqchzOkGBLCaqODXwlVnyZbMvmbnC8T+/KrOnJrL4kAGQsVmuV7rEpbbSvnf8AKVNTWJyuXYiGgjjrlqVFCzb5EbSuumhOqp5Ix567ZbLhc5uxW+inqnptSNiuy6V3eMtrC+jC20bWz3qT3fPt7E1VbE1fS7x5JzG+UtPT0kDYKWCOCJvcsjajWp4kO0w/Qq4mSruquAty1v5L4mgutIIqHwYVwufYimLXovxDVIjqt9LQtXaj38N/kbq85sdFolt7ET3bdqqVd/Yo2x+nhFkkHVW+ieGQrXRwnzt+GS+Bp5Mau5NlWXQjSY9GOGG90la/vpvYh9f9NsKcHL3JPny9ndn6TcUINisDw5fuKexHh+kLp/vH2mkS6L8MvRUatdFztmTV5UUxVbolplzWjvM0fIksKO86KnoLMCnjLo5hkqycK92a7sj1oxO7p2Vvv7yjrro2xLR5ugigrmJvhkydl0Oy82ZqldRVlBN2GtpZqaT5srFavnOnEPPW0lLWwLBWU0VRE7ayRiOTyKaG70Htq03b1ul7nrXg+82MOPS06pKU+jUcxguDEujC31SOmssy0U23sT1V0Sr07W+foKwvtludkqvc1ypXwuXuXbWvTlRdinE4ngV5hrzmp8neta/x78jfWt/Dc+Y9e7lMcADTmYAAAAAAAAAAAAAAAAD1Wu3V10q20tvppKiZ3yWJsTlVdiJzqXUUVSVKmlZt8hRtJZs8p9aannqZkhpoZJpHbGRtVzl8SFn4b0YQsRs99qFldt9zwrk1OZXbV8WXSb9bLdQW2DsNBSQ00e9I2omfSu/xnZYdoVd3CVdw+LW7a+zYu33GrnxWOjVQs+4pi16PsS1uTn0rKNi/KqH5eZM18xstFopYiItZeHKu9sUOXnVfUWYDrbXQ3DIV5dLrfO/lka+vE569jyNIh0ZYdjaiPkrpV3q6VE9DUPS3R1hdG5LSzqvKs7jbQbWnAcNp2QU9iZ4/e53+2zTZNG2GnbGVbOib2oeCr0W2t6L7luVZCu7siNeieRELBILJNHcLkWTgp92ruyL6bydftMqC5aMbzAiuoqqlq2puVVjcviXV5zU7rZrran8G4UE9PryRzm9qvQ5NSnRZ+JI2SsWORjXscmTmuTNFToNHeaDWUqzgqdD7V8dfxMuPE5F5yzOaAXNiTR5Z7i10tAnvdULr+DTONV527vFl0FX4iw9dLDUdir6dUYq5MmZrjf0L6l1nC4ro7e4Z5UlOdP5lrXv3e82kF3HNqT17jEgA0Rkn3paOrq+F7lpZ5+D3XY41dl05H395rv8AVVd/Lv8AYXfgalgpMJWxsEaMSSnZK/L5TnNRVVfGpmiRrTQWiWCiSuZptJ6lv95qq8RaqaVJzt7zXf6qrv5d/sHvNd/qqu/l3+w6JIMj9QIf4z7F8yn6Sq/Kc7rZ7um21138u/2HiVFRVRUVFTainSpTel+lgpsWNfDGjFnpmyyZJlm7hORV/pQ0mP6KU4XbfeKJOFryaay2mRb3nG1cFo00AHGGcbvoY401HgT+uwt0qLQxxpqfAn9dhbpMehXstdZmovPSgKAp1xjEGOxOx8mG7nHGxz3uo5Wta1M1VVYuSIhkQWTR8bHVRvTXaXJ5PM56957v9V138u72D3nu31XXfy7vYdCA4H8P4f4z7F8zO++vcc9+892+q67+Xd7B7z3b6rrv5d3sOhCB+H8P8Z9i+ZX749xz57z3b6rrv5d3sHvPdvquu/l3ew6DBX8Pof4z7F8y7729xznUU89NJ2OohkhflnwZGq1fIp8i39LlLDLhhKl7EWWCZvAdlrRF1KnR7EKgOHx7Cf0Vd8RwuEsk09m0yYpOHTmZPCnGi1eGRddC/EKDwpxotXhkXXQvxDu/s/8AVpusu4x7nagACQEeCIABUuRRuIrVc34guL2W6scx1VKrXJA5UVOGutNR4Pei7fVlb+A72HQChCP5dAYZJKq+Oett7F8zIUz3HP8A70Xb6srfwHewe9F2+rK38B3sOgFILPw9g/jPsXzK8c9xQHvRdvqyt/Ad7B70Xb6srfwHewv8gfh7B/HfYvmXcbzHPlVRVlK1HVNJPAjlyRZI1bn5Tzl/X2lhrLNV01QxHxvidmi7ly1L0opQJyOkeAfoaSimmvhKpPkyer//AE9KauEAAc2XAAAAA9FBR1VfUNp6Onknldsaxufj5kLqKKq6lTSs2weclqK5yNaiqq6kRN5YFg0dPcjZrzU8Df2CFc18btnk8pvFqs1rtbUSgoooVyyV6Jm5ely6zssN0Hv7pKudqOnn1vs+bRTMqO2YSv8AcMnR0D4mL8uftE8i618SGwUmjWrciLV3OCJd6RRq/wBORZQU7G10FwyFf6udb53kvhl3lTSabRxam5LUVtZKv2eC1PQp62YAw83aypd0y+w2tCDcx6NYVGslBT71n35lUawuBMOKmSU0yc6TOPjJo+sDkVGrWM52yp60NtBfVo9hdW23p7EXZGhVOjald+rXSaP95Ej/AEKhhbjo/vVOiupn09W1NiNdwXeRdXnLWBrbjQvCZlqodL3pvxzXwK8FFCV9vrqCTgVtJNTu3dkYqIvQu88p0FLHHLGscsbZGO1K1yZoviNWvuBbTXNc+jb7gn3LGmbF6W7vFkcniH2f3EaddpJw+Z6n27H8Cjo3FTAy9/w7dLK/Org4UOeTZo9bF8e7xmIODuLaa2kcc1LpqXIywAA8AAAAAAAD1ttdyc1HNt1WqLrRUhdr8xlNH1PDU4rpGTsR7W8J6NVM0zRqqnn1lxHaaN6J04vb1T1ycFJ5JJZ8ifie0cXDWZRXvVdPq2s/Ad7B71XT6trPwHewvQHRfh1B/HfYvmen3dbyi/eq5/VtZ+A72HyqaOrpmo6opZ4WquSLJGrUXyl8Hku9NDV2uppp2I+N8bkVF6NS9J5zfZ3HTHU453nlqzWrvKu21bSiwARaYgBlcP2G4Xqbg0sXBiRcnzP1Mb7V5kLFsmDrRbmtdNElbPvfMmbUXmbs8uZ0eDaL32Krh0Lg0fmez3cr7uc9o4aq9hWVutNyuP6lRTTJ85re18uwz1HgK9TIizupqZORz+Ev9OaectFrWtajWoiImpERNgO+s/s+sY1nPXVW+xeL+JlU2lK2mgQ6OnbZrqiczIM/Oqn1/wBOoPrWT8FPab2QbinQ3BaVlxP/AGq+Z6q2i3Gi/wCnUP1rJ+CntMZiPBMtstz62mq/dLYkzkYrOCqJyprXMs0x2JeLty8Fl6qmLf6H4QrWR0RcFpNpp1amlzvIV20fBeSKUABCBqiWNc9yNa1XOVckREzVT1+9dz+rqz8F3sNq0UU8UlfWVD2IskTGoxV+Tws8/QWId9gGhdOKWVN1JLweFnkks9jy38xmwWiko4TZSPvXc/q6r/Bd7B713P6uq/wXewu0G6/DiD+O+xfM9/0fT+YpL3ruf1dV/gu9h8KinqKdyNqIJYXKmaI9itVfKXma7pFp4pcLzyvYivhcx0bstaKrkRfMphYloDRa2kk8czboTeTW3LW+UsksFTQ6k9hVIB6LfRVVfVNpqSF0srtiJu515EI3jjqkqVFCzb2JGvSbeSPOey3Wy4XF/BoqSWbcqtTtU6V2Ib5h/BFHTI2a6KlVNt7Gnxbf/r0cxtscccUbY4mNYxqZI1qZIniJCwn7P7idKS9r4C3LXV7+RfE2EOH1Va63kVzQ4CuUqI6rqYKZF3Jm9yehPOZeDAFuaidnraqRfscFqehTcAdrbaGYPAvRcJ722/8AHwM+ixhp5MzW48FWFiZOimk53Sr6sj9LgywKmqmlTold7TYQbFaPYUll93o/4o91bQ/lXYavNgayvTtHVUS/ZkRfSimMrNH+rOjuOv5srPWnsN7BjT6JYPOsnAl0ZruZbVZQVbaSprlhW90WbnUizsT5UC8PzbfMYRyK1ytcioqLkqLuLzMbeLFbLq1fddM3smWSSs7V6ePf48zk8S+zqhp1WUmT3VfNfJ9JiS4Utsb7SnQbDiPCldakdPF/uaVNfDanbMT7Sev0GvEa31hc2ErhuKHTVz+G9dBqZIq4quDWsmAAYZ5gAAAAAAAAAAAAAAAAAAAAAAAAy+E8PXDEl1ZQ0LNW2WVydrE3lX1JvJwnh64YkuraGhZkm2WVydrE3lX1JvOh8K2C34ctTKCgjyTbJIvdSu+cvs3HR4DgNeI18ZJqjW17+ZeLOdx3HaMPo4uPXI/hzvwR+cKYet+G7U2hoGc8srk7aV3KvqTcZcAlaKKiGhRxrJLYiL5Ja5q3XW829rAAPQoiFAUAuRAAKoqCCSAXIBAEBcgpBKleaT8eMszH2m0yNfcnJlJImtKdF/u5txiX19DYwuaZ5JfHmRmWdnLeSqKJZt/DnZOk/HjLLG+02mRr7k5MpJE1pTov93NuKSke+SR0kj3Pe5Vc5zlzVVXaqqJHvkkdJI9z3uVVc5y5qqrtVVPyRDi2LTYnNxkmpLYt3+d7JPw3DYrCLgUa29r3gAGqNiAZO2Yfvdzh7PQWqsqItfwjIlVq5bkXYp466jq6GoWnraaammTWrJWK13kU9aoJKaFXVS0ny5ajzUtFVTpVSzXIfAAHkegAAAAAAAAAAAAAAANn0WcfrX37/wAtxrBs+izj9a+/f+W4z8K9eh69PejFvvVpOq+46CUBQToRkgACpVEHLD+7XpOpyi9HGDn4irnVla1zLZC/JypqWZ3zU5uVf8TiNMLOa9mtoYVm3wv/ADrfMdLgNxRbxzSSPJLLxPlgHBFXiN6VdQ51LbWuyWTLtpF3oz27Okuuz2ugtFCyjt1MyCFu5u1y8qrtVedT1QQxU8DIII2RRRtRrGNTJGomxEQ/RvcGwK3wyPyVnW9tXy3L6Zr7/EpbyrXqp5ESQSQbswAQSQVLghBKEAuQCgKC5BCFJQhSqLiDz3Ogo7lSPpK+mjqIH7WPTPxpyLzoegFKqKa6XTUs0y6lul5opzHGjyptjZK+zcOqo07Z8S65Ik/uTzp5zQDqErfSRgJtSkl3scKNn7qemYmqTlc1Pnc2/p2x3pBokqE7iyXTT8vl2bjpcOxfNqOd9D+fzKmBKoqKqKmSoQR6dCAAAAAAAAAACx9HOBPdSR3e9xKkGp0FM5PjORzk+byJv6Nuww3DZ8RnUMK18r5Et7PC4uKIKOFWYjBOBq2+8Csq1fSW/PU/Lt5e9Rd3OvnLfstot1mo0pbdTMgj+Uqa3PXlcu1VPciI1qNaiIiJkiJuBMGD4Da4XR5Czr5ant925fTzOYub2S4evUtwUglSDdmKgACpciAAVLkCCSAXIEEkAvQPjWU1PWUz6aqhZNC9MnMe3NFPsQKqVUsms0XJ5MqHHuBZbWj7jaWvmoU1vj2uh9refam/lNFOmN2SlT6TMHJQK+82qLKlcuc8LU+KVflJ9nm3dGyMtJ9FVBS7uzXk/tU7udc29cnRs3Nne8LyJNu8sTCXFW0+BQ9RDJmMwlxVtPgUPUQyZItl6tH1V3Gsr85ggkgykUQKh008aabwJnXeW8VDpp4003gTOu85PTX2W+sjOsfSmjgAhw3Ru+hjjTUeBP67C3SotDHGmo8Cf12Fukx6Fey11mai89KAoCnXGMQACpcQAAVQIJICLkAAVLkanpW4nTfvY+sU0XLpW4nTfvY+sU0RBp37TXVXezY23mGTwpxotXhkXXQvxCg8KcaLV4ZF10L8Q6D7P/Vpusu487nagACQEeCIABUuRChAoQFyCkEqQCqBBJBUuR8Lh+oVH7p3oOezoS4fqFR+6d6DnsjH7Q/Pt+irwPeIAAjc9QAWPgTBSMSO53mLN2p0VM5NnIr05eby8htMJwi4xSfiYF0vkS5/rWUbyMHhLBdbeOBVVfCpKJdaOVO3kT7KcnOvnLRtNrobVSpTUFO2Fm9U2uXlVd6ntTYQTNg2j1phNH+ms6+Wp7fduXN25lueYQBAb4qiAoCguCEEoQXFyAABciAAC5EAAqi5H5kYyWN0cjGvY5MnNcmaKnOhoWLcCMcx9ZZG8F+11Mq6l71d3R//AIb+DWYphFricXF3FOe58q6H9INJ7Tn2Rj45HRyMcx7Vyc1yZKi8in5LbxrhWG8xOqqRrYq9qal2JKnI7n5F/wASp54pIJnwzMdHIxVa5rkyVFTcQnjuAz4PNwK9dL2Vb/k+Y8aqXSfgAGjLQAADZNGvG6m7yTqqW6VFo143U3eSdVS3SZfs/wDZlXXfdSZcHmkAA7gyEQfKr/VZe8d6D6nyq/1WXvHegtk8xlShTacFYVkvD0rKxHR0LV6FlXkTm5V/xPFg2xvvd0Rj0VKWHJ07k5NzU519pcEEUcELIYWNZGxqNa1qZIiJuIg0Q0Ypv397uV/prYvzP5L4vVvMSCHheU9h+aeCGmgZBTxMiiYmTWtTJEP2SQTDTSqUklkkbBBSCVILiqJIJIKlyBjsS8Xbl4LL1VMiY7EvF25eCy9VTFvvVZOq+4VeaylAAfNJoze9Enx1x72P0uN/NA0SfHXHvY/S438nfQr2LD/N/Uzc2nokQADqzLRBgsf8Ua7+D8xpnTEYzppqzDlTS07FfLK6NrU5+yNNbjNFVeHT00rNuir+llsqzjqXMyrrBaaq817aWmTJE1ySKmpjeVfYWxZLRRWekSCkjyVe7kXunryqvqPzh20U9mtzaWHJz11yyZa3u5ejkQyRo9FtGI8KiUsqzme1/l5l4vl6DytbVRLN7SEChAp15mkAAFUQAAXoAAuLkQAAVRCpmmSoaTjDCLXtfXWmLJ6a5KduxedvPzeQ3YGrxbCLbFYHDcU9D5U96+tZ5zQUT08GooxUVFyXUoN50gYea1r7vRMy151DET+tPX5eU0YgPGMJnwm6dvN0p71v+uU5m4gqgr4FQABqjwAAAAAAAAAAAAAAAAAABmMJYduGJbq2hoWZImSzTOTtYm8q+pN5OEcOXDEt1bQ0LMmpks0zk7WJvKvqTedEYXsFvw7amW+3x5NTXJIvdSO3uVf8yOjwHAa8Rr4yTVGvjzLxZzmO49Rh9HFx65H8Od+CIwtYLfhy1MoKCPJE1ySL3Ujt7lX/ADIyoBKsUVENCooWSWxEXSS1y1uut5t7WQAD1KIAAFyIUBQC5EAAqioIJIBcgEBXek/HrLQyS0WeRH3FyZSyprSBOTnd6DDvr+Gxhc0zyS7W9yMyys5byVRRLN93OydKGPGWdj7RaJGvuLkylkTWlOn/ANegpOR75Hukkc573Kquc5c1VV3qHvdI9z3uc57lzc5VzVV5VPyRDi2LTYlNxkmpLYuRL572SjhuGxWEXAo1vle8AA1ZsQb3ozwNJfpm3K5MdHa2O1JsWoVNyfZ5V8Sb8mjPAsl+mbcrkx0drY7UmxahU3J9nlXxJvVLxhijghZDDG2ONjUaxjUyRqJsRE5DtdG9G/vOVzcryORb+d83f0beVxzHeIzt7d+Vyvd/nu6SIIooIWQwxsjjY1GsY1MkaibERDC4zwzQYmtq01UiRzszWCdE7aNfWnKhnQSNNbxTxuKSnOl6sjiYpq4pFJQ8muU5hxBZ66xXOS33CLscrNaKncvbuc1d6KY86RxlhmhxNa1papOxzMzWCdE7aN3rRd6HP2ILPXWK5yW+4RcCVmtFTuXt3Oau9FIlx7AZMMk4VOuN7Hu5n9ayR8Ixei/o4NWqtbV4r61GPABzxuQAAAAAAAAAAAAbPos4/Wvv3/luNYNn0WcfrX37/wAtxn4V69D16e9GLferSdV9x0EoCgnQjJAAFSqIPLaqGmtlvhoKONI4IW8FqetedV1qeogo6KXUqsta+vAvVTyy5AQSQXFSSCTEX3EdlsiZXK4RQvyzSNM3PX+FNZ5yzRw08OSpJb28kescdUlXBoWbMsQVtddLNDGrm2y2TzrsR8z0jTpyTNV8xrdZpQxJNn2FtFTJu4ESqv8AUqnP3GluGQvJVup8y8XkjaRYLdya3Tl0su1CChnaRMXKuaXRqcyU0f8A8n2p9JWKonIr6mnnTkfA1E/pyMRab4e3k6al7l8zI/QFyuVdr+ReYUqi26WahqolytMT03up5Fbl4nZ5+U26y4+w1dHNjStWkldsjqW8D+rufOba00hw66eVEqT3PV3+BiS4ZdQrOqjVzazaUIUNVFRFRUVF2KgU3aMMgAFSpBJBILkVfpYwenBkxBa4slTtquJqbf8A9ET0+XlKtOoVRHNVqoioupUXeUXpMwz7wXjs1KzKgqlV0WWyN29ns5ugjTS/AVC3ewLyX5y3Pf7+Xn6Tp8Iv3WuJrevk+RqQAOCN8AAAADYMCYekxFe2U6o5tLFk+pem5vInOuzyruPe2tpLmWmGJZ1VPJFkklMdLrq2I2DRZhBLlK283OLOjjd8BG5NUrk3r9lPOvQW8finhip4I4II2xxRtRrGNTJGomxD9k3YNhMWGW6io1vle9/LcchdXNVxJwns5CAAbY8EFIJUgFUADX73jLD1pe6OormyzN2xQJw3IvIuWpF6VQ8Li6htqeHNWqVzvI9Y46q3lSszPgrG5aVdrbbauh9RJ/a32mDqdJGJpXZxy0tOnJHCi9bM5640ywuJ5U1OroXzyM+jDZ6tqyLqIKN/T/Fmefvm3Lk9zx//ACeqk0k4khX4V1JUJySQ5dVUMejTnDank6al7l4Nno8LmXKi6CCt7ZpUhXJtytb2cr4H8L+lcvSbdZMU2K8OSOir41mX/qk7R/iRdvizN3Z47h960oZVnuep9jy+BjyWsseuqkzRBJBuDxQPzKxkkbo5GNex6K1zXJmiou1FP0A1nqZcj40dPFSUkNLA3gxQsSNiZ55NRMkQ+oBSmlUpJbC7PMEEkFyLkCodNPGim8Cb13lvFQ6aeNNN4EzrvOT019lvrIzrH0po4AIcN0bvoY401HgT+uwt0qPQxxoqfAn9dhbhMehXstdZmovPSgKAp1xjEAEPc1jFe9yNa1M1VVyREBcAeb3woPptN+K32j3woPp1N+K32nnx0f5l2lyTPSQef3woPptN+K32ke+FB9NpvxW+0qpo/wAy7S5JnpB5vfCg+m034rfaPfCg+m034rfaV46P8y7S5JmuaVuJ0372PrFNFp6Vr3bn2NLbT1MU9RLI1VSN6O4CJr15bN2oqwh/TaaOXEvIqzypSeW/N/M2FsmqNZk8KcaLV4ZF10L8QoPCnGi1eGRddC/EOl+z/wBWm6y7jzudqAAJAR4IgAFS5EKEPO+uomuVrqynRyLkqLImaL5SPd9D9NpvxW+08uOj/Mu0uSPSpB51r6H6bTfit9pHu+h+m034rfaOOj/Mu0uSPSQef3fQ/Tab8VvtI930P02m/Fb7S7jo/wAy7S5I/Vw/UKj9070HPZeGJL/a6C0VD31kD5FjckcTJEVz1VMk1Ju5yjyL/tAnikmhooqTaTzy5M8su494wAbNo+w/793XstQzOiplR0ufy13N9vN0nD2NnLe3FNvEs6qn9PoR6N5Ge0aYVRyR3u4xZptpY3J/Wqejy8hYoaiNajWoiIiZIibgT1hGFQ4XbKCL3vlb3/Ww8m82CCSDaFUEAQAuRAUx16vdss8XDr6pkblTNsaa3u6ETX49ho130j1L3qy10UcTNz5+2cviRck85psS0gsMNeU8nlblrfZye/IuLKQgpKvxRf63Ps1zna1fkxL2NP6cjGS1VTKuclRM9ftPVTlZvtDt6X/pQtrnaXzK5nQAOe2ySMXNr3NXlRcj2015u1MqLBc6yPmSZ2XkzLI/tEjb8uBroqz8EV4RewKltmPb5SqjalYqxibUkbwXeVPXmbnYMa2i5q2KVy0VQupGSr2qrzO2eXI6PDtLcMvmqKa+DU+SrV8dnxLlUjZgEB0yPRAAAuINP0hYZS5UzrlRR/72JvbtanxrU9af+chuAMHEsOhxG3qt5lqfwfI1zoNZrI58BuGkqwJb65LlSx5U1S7t0RNTJPYu3ymnkAYlh8uHXNVvLtp+K5H7zGayeQABglDZNGvG6m7yTqqW6VFo143U3eSdVS3SZfs/9mVdd91JlweaQADuDIRB8qpFWmlRNa8BfQfUBrNZFxhsH2ltnscNOrcp3p2SZftLu8WzxGZAPG1to7WGmCNZU0rJFaUkskQQSQZBegpBKkAqiSCSCpcgY7EvF25eCy9VTImKxbNHBhq4OlcjUdTvYme9XJkieVTDxCpU2krezgvuYr81lMAA+azRm96JPjrj3sfpcb+aBok+OuPex+lxv5O+hXsWH+b+pm5tPRIgAHVmWiAAC5AABFxCBT51NRBSwOnqZmRRt2ue7JENTu2PKGFVZb4H1Tk+W7tGe1fIhrsQxiyw6nO5kVPNyvoS1lkk1EfnM28FW1eNb7Mvwc0VOnJHGn92Z4ZMR3165rc6hOh2XoOTm+0PDqXlRRXV7kvHwMV4lEtiZb4KhjxLfY1zbc5177J3pQyVDjm8QqiVCQVTd/CZwXeVNXmL4PtCw2SrKSmqnnyTXwefwLqcSie1NFmA1mz40tda5sdSjqKVf2i5s+97cjZWqjmo5qoqKmaKh19jiVriFHGW0iqXNydK2r3mfFLRIs6HmAAZx6ogAAuPzI1r2OY9qOa5MlRU1KhUmK7UtpvEkDUXsL+3hX7K7vFsLdNa0hW33bY1qGNzlpV7InLwflJ6/Ecjpng6xDD6pKV5cetdHKuzX0pGFiFvxsWa2orEAEEHMgAAAAAAAAAAAAAAAzOEMOXDE11bQ0LMmpks0zk7WJvKvPyJvJwhhu4YmuraKhZwWJks0zk7WJvKvPyJvOiMMWG34dtUdvt8fBamt717qR29zl5fQdJgOAV4jXxkmqNfHmXizm8ex6jD6OLj1yP4c78ERhew2/DtrZb7fHk1Ncki91I7e5y/5kZUAlSKKiKhUULJLYiLpJa5a3XW829rIAB6FqIABUuQAALkQoCgFyIABVFQQSVxpRx621Mks1mlR1eqcGaZq5pAnIn2vR07MO/v4bGFzTPJLtb3IzbKylvJVFEtfdzsnSjj1tpbJZ7PKjrg5Mppk1pAnIn2vR0lKPc571e9yuc5c1VVzVVD3Oe9XvcrnOXNVVc1VSCIcVxWbEpuMk1JbFyJfPeyUsNw2LD4uBRt5Xv+twABqzYg3zRlgWS/StudzY6O1sd2rdi1CpuT7PKviTfk0ZYFkv0rbnc2OjtbHdq3YtQqbk+zyr4k3ql4QxRwxMhhjbHGxqNYxqZI1E2IiHa6N6Nu4aubpeRyLfzvm7+jbymO47xGdvbvyuV7uZc/d0iGKOGFkMMbY42NRrGNTJGomxEQ/RJBJSWWpHCZ5gAFUXIGCxlhqhxNbFpapOBMzNYJ0Tto3etF3p/4pnSDzmgjuI3HIs6XtR7Qy1w1quh5NHMWILPXWK5yW+4RcCVmtFTuXt3Oau9FMedI4xw1QYmti0tUnAmZmsE6J20bvWi70/8ADn7ENmr7Fc5LfcIuBKzW1ydy9u5zV3opEmPYDJhknCp1xvY93M/rWSLhOLUX1HBq1VravFfWox4AOeNyAAAAAAAAADZ9FnH619+/8txrBs+izj9a+/f+W4z8K9eh69PejFvvVpOq+46CUBQToRkgACpVEEEkFS5A89xraS30clZWzsggjTNz3rkie1eYi63Cktdvlrq6ZsUETc3OX0JyqvIUHjfFdbiav4T1dFRRuXsECLqT7TuV3+IaHHMdiwuPfW9i8Xzd5tMNw2u8r3Ura/kbBjLSXXVzpKSx8Kjpdiz/APa9Ob5qefnTYV/I98kjpJHue9y5uc5c1Vec/IImvsRub+TjJ6s+5dCO4trWK2p4MayAAMEyAAAAAADYcK4wvOH5Gtp51npflU0qqrPF81ejzly4SxTbMSUvDpH9jqGJnLTvXt2c/OnOnmOeT0W6tqrdWxVlFM+GeJc2Pbu9qcx0mC6S3OHVKit8KPdu6Pls7zWX2FxXKdS1Vb/mdNA1nAOLKfEtBwX8CK4Qp8NEmxU+c3m9HkVdmJctLqK7hpmhedLOQlirhrdFayaIJIJMgsRBicW2aG/WKot0vBR7k4UL1+RIncr6l5lUywPOaGieOqORZprJnrHW6KlVTtRzFUwS01TLTzsVksT1Y9q7UVFyVD5lg6aLKlJd4bxCzKKrTgy5bEkam3xp6FK+IKxOxqsLqu3q5H2rkfYdzbTqeJSLlAAMA9yWornI1qKqquSIm8vzR/YW2DD8UD2olXN8LULv4S/J8SavLylZ6JrMl0xM2pmZwqehRJXZ7Ff8hPLmv8JdxJGhGFpUVXta1vVT4vw7Tn8Yuc2oV0sgAEho0iIAALkFMXiK+26w0Xum4TcHPPscbdb5F5ET17D44wxFSYdti1M6o+Z+aQQouuR3qRN6lFXu6115uD66vmWSV2pE2NYm5rU3IcrpFpJRhi4qLypX2Lnfgvp7KxsHO+FVqp7zN4qxxd7450LHrRUa6khidrcn2nbV6NScxqwBE93eT3kjknqdT5/rUdHHFRFTwaFkgADGPQAAAEoqouaLkpAANywpj+52pzKevV1fRpq7dfhGJzO39C+Ytqz3Shu9E2st9Q2aJ2pctrV5FTcpzmZXDF+rrBcEqqN+bVySWJy9rI3kXn5F3HY4DpZPZVKK5bqj+K6N65uw19zY0yLhUamdBgx+H7vR3u2R11E/NjtTmr3THb2rzmQJailomoUkbzT1pmkdLpeTIABeVQIJIKouQKh008aKbwJvXeW8VDpp40U3gTeu85PTX2W+sjOsfSmjgAhw3Ru+hjjTUeBP67C3SotDHGmo8Cf12Fukx6Fey11mai89KAoCnXGMQYvF3Fa6+By9RTKGLxdxWuvgcvUUxr71aTqvuPSjzkUAAD53N4AAAAAAAAAZPCnGi1eGRddC/EKDwpxotXhkXXQvxCVPs/8AVpusu4w7nagACQEeCIABUuRQGIf+fuPhUvXU8B78Q/8AP3HwqXrqeA+crv09fS+82C2AAGOVAAAAAAPpTxSVE8cELFfJI5GMam1VVckQvPDFpistmgoY8lc1OFK5PlPXavq6EQr/AES2lKq6y3SVmcdKmUee+RfYmflQtMlbQTCVFA72ta6tS6Ft7X3HnW+QEEkEgotBBJBUuQQ0TGmOG0rn0Fmc186apKja1i8jeVefZ07vnpKxQ6DhWW3yZSKmVTI1dbUX5Cc/L5CtiN9KtLKoq6rOyeTWqqrdzLxfYXpH0qJ5qiZ01RK+WV65ue92ar4z5gEYOp1PN7SoABQAAAAAAG04QxhV2h7KWrV1RQ55cFdbo+9Xk5vQWtR1MFZSx1NNK2WGRM2ubsUoA2bAuJZLLWpT1D3OoJndu3b2NfnJ6zvNFtLK7Sum1u6s43qTf7P+O4vpqy1Mt4ENc1zUc1Uc1UzRUXUqEkvnuQAAVR4r1QQ3S2T0M/cytyRfmruXxKUfWU8tJVy0s7eDLE9WOTnQvwrTSva0hr4LpG3JtQnAky+eial8adU4HT3ClPbU3lC8qjU+q/k+9lktOazNIABERjmyaNeN1N3knVUt0qLRrxupu8k6qluky/Z/7Mq677qTLg80gAHcGQiAAVLkAD5zzRU8D5p5GxxsTNznLkiIUqqVKzewuP2Yy73212lP95VsbJlqjb2z18Ses0fFON6mqe+ltLnU9PsWbY9/R81PP0bDTXOc9yuc5XOVc1VVzVSPMZ09igqcVjTw2v2ns9y2vp1e8xpLpLVSb7cdIjs1bbreiJufO7+1PaYSpxriCZV4NVHAi7o4m+lc1NcBwl1pRi1y86p2ur5PdkY1U8j5TKvxHfX7brVeJ+XoPkt8vSrmt3r/AOYf7THg1lWI3dW2Wp/zP5lnDq3mQ9+7z9b1/wDMv9p8KuvrqxrW1dZUVCNXNqSyudl5VPMDzru566eDVW2ullHU3ygAGOUN70SfHXHvY/S4380DRJ8dce9j9Ljfyd9CvYsP839TNzaeiRAAOrMtEAAFyBicSX2kslIkk3bzPz7FEi63L6k5z2XWugttvmrahco4m55JtVdyJ0qU7eLjUXS4SVlS7N711Jua3cicxyGlmkv6IhUUOuWrZzLf8v8ABi3dzxKyW1n0vV3rrvU9mrJVVE7iNuprOhPWY8AhGeeS4kcktTqqe1s0lVTqebAAPIoAAADYcKYmqbRK2Cdz5qJVyVirmrOdvsNeBmWN/cWEynt6uDUvrJ70XxyVR1cKl6y8KaaKogZPBI2SN7eE1ybFQ+hX2ja8OiqltM7/AIOTN0OfyXbVTx+npLBPoDAsXjxazpuKdT2NbmtvzXMdPbTqeNVIgAG5MkH4kY2SN0b0RWuRUVOVFP2QGk1ky4pW5UrqK4VFI/bFI5mfLkupQZzSNTdgxG6VEySeJr/Gna+oHzVi1n9yvZbdbKaml0Z6vgcfPHxclVG5mtgA155AAAAAAAAAAzWD8N3DE11bRUTeCxuSzTOTtYm8q8/Im/yqTg7DVwxPdW0VE3gxtyWedydrE3lXlXkTf5VOicM2K34etUdvt0XBY3W9691I7e5y71OkwDAK8Qr4yTVGvjzLxZzWP4/Rh1HFx65H8Od+CIwvYrfh61R2+3xcFia3vXupHb3OXlMoEBKkUVEVCooWSWxEWyS1y1uut5t7WQAC8tRAAKlyIABUuQAALkQoCgFyIAK30pY+S1tkstllRa9U4M87V1Qcyfb9HTsw7+/hsIXNM9Xxb3IzLGylvZlFEtfdzsnSlj5tqbJZrNKjq9U4M0zV1Qcyfb9HTspVznOcrnOVzlXNVVc1VQ5znOVzlVzlXNVVdaqQRDiuKzYlNxkmzkXIl9bWSphuGxYfFxce3le/65EAAaw2IN90ZYEkvsrLndGOjtjHdq3YtQqbk5G8q+JN6o0Y4EkvsrLpdGOjtjHdq3YtQqbk5G8q+JOVLwhjjhiZFExscbGo1rWpkjUTYiJyHa6OaN/eMrm6Xkci3875u/o28njuPcRnb278rle7mXP3dOxFHHDEyKGNscbGo1rWpkjUTYiJyH6JIJLSy1I4NvMEEkAuQAARcgQSQVRcgYPGOGqDEtsWlqk4EzM1gnRO2jd60Xem/wAimcIPKeCOeNxyLOl7Ue0UtcVaroeTRzHiGz11iuclvuEXAlZra5O5e3c5q70MedI4ww3Q4lti0lUnAlZmsE6J20bvWnKm/wAinP8AiGzV9iuclvuEXAkZra5O5e3c5q70Ilx7AZMMk4VOuN7Hu5n9ayRMJxai+o4NWqtbVv519ajHAA503AAAAAAANn0WcfrX37/y3GsGz6LOP1r79/5bjPwr16Hr096MW+9Wk6r7joJQFBOhGSAAKlUQQSanpSvi2XC0qQv4NVVr2CJUXW3NO2d4k86oY93dUWkFc8mylZmRbw1TyUx07WVzpWxSt7u62+kkzt9I5UbkuqV+xXdG5PGu80kAg6+vJL2eqeV639Ze4ke2t6LeNR0bEAAYh7gAAAAAAAAAAAHtsdzqrPdILjRv4MsLs8l2OTe1eZUOh7BdKa9WinuVKvaTNzVuetjt7V50U5rLE0K3taa6zWWZ69iqk4cKKupJGprTxt6qHYaIYs7W6+7VvyK/hVyduzsNNjFmpYuNp209xbpJBJLByaIAALka/pCtaXbCVbTo3hSxs7NFy8JuvV0pmnjOfjqA5xxTQe9eIq+gRMmxTuRifZVc2+ZUI507s0qorlcvkvvXidJgc2aqjfSY0A+9upn1twp6OPu55Wxt6XKiesj+ml1VKlbWb5tJZsurRPakt2EoZ3tymrV7O7vV1NTya/GbcfOnijp6eOCJvBjjYjGpyIiZIfQn2xtabS2ogp/ZSXz7Th5pXLJVW+UgAGYi1EHxr6uChopqypekcMLFe9y7kQ+xWmmu9K2KnsUD1RX/AA1Rku75LfLmviQ1uL4jTh1pXcPati3t7PrcZNrA55VQjQ8V3ypv94lr582tXtYY89UbE2J7ecxIBBc01c8lUkjzqets7CihUUqmnYgADyLgAAAAAAAAAAADYsBYikw/eGve5Vo51RlQzm3OTnT2l6Mc17GvY5HNcmaKi5oqHNJcOiK8rX2J1tmeqz0Sojc9qxr3Pk1p0ZEhaEYvVTI7GR6nrp6eVe/b27zV4jAmuMXvN2ABJhqUCCSCqLkCotNPGim8Cb13lulQ6aeNFN4E3rvOT019lvpRnWPpTRwAQ4bo3fQxxpqPAn9dhbpUWhjjTUeBP67C3SY9CvZa6zNReelAUBTrjGIMXi7itdfA5eoplDF4u4rXXwOXqKY196tJ1X3HpR5yKAAB87m8AAAAAAAAAMnhTjRavDIuuhfiFB4U40WrwyLroX4hKn2f+rTdZdxh3O1AAEgI8EQACpcigMQ/8/cfCpeup4D34h/5+4+FS9dTwHzld+nr6X3mwWwAAxyoAAAAPbY6P3feaOi3TTNY7oVdfmzL4o6pa1RTtby7QXBgK3JbcL0kStyklb2aTpdr8yZJ4jOhERERERERNiA+jLS2ptYKIaNlKS7Dw2sEEkGQioMNjG8JZLHNVtVOzu+DhRd719mtfEZkqjSvc1qr6y3sd8FRsyVOV7slXzZJ5TQ6S4o8Nw+uWl+U9VPS+X3LNly2mnyyPllfLI5Xve5XOcq5qqrtU/IBA7bbzZ6AAFAAAAAAAAAAAAAWjotvK1ltfbJ35zUuuPPasa+xdXQqG5lJ4NuK2zEdJUK7KNz+xycnBdqXybfEXYTboXibvcPUdbzqj1e7k+XuPeh5ogAHXHoiDCY4oPfDDFZEiZvjb2VnS3X6M08ZmyFRHNVrkRUVMlQx7u2puoK4K9lSa7UXZZ6jn4Hqu9KtDdaqjX/plcxOdEXV5jynzfJHVHW6KtqeRhGyaNeN1N3knVUt0qLRrxupu8k6qlukxfZ/7Mq677qTLg80gAHcGQiAAVLkQqoiZquSIVTjvEj7tVuo6WRUoInZJl/2uT5S83J5TbdJN3db7MlJC7KerzZmm1GfKXzonjUqojDTvHalV+j4Xly1e/YvF+4xbiT9lAAEYGIAAAAAAAAAAAAb3ok+OuPex+lxv5oGiT46497H6XG/k76FexYf5v6mbm09EiAAdWZaIADlREVVXJE2lC5Fd6ULmstZFa43dpCnZJUTe5dieJPSaWeq71a110qax3/bI5ycyZ6k8h5T5zxvEKsRv5LhvU3q6FqXwOenk4yR1AAGqPIAAAAAAAAA+tLPJTVMVREvBkiej2rzouZdVHOyqo4amPuJWNe3oVMykC18BzLNhakzXNWcJi+Jy5ebIkj7OLuqm6ltnsqp4XvTy8fgbbCq8q6qDOAAl03oIJIKlyNI0n0z5ZqCSNua8F7V8XBy9Kg2HEVP2fsGrPg8L1AizSLRr75iUkye3L+lI0t3Z8ZM6vrYVGACLDSAAAAAAAzeDcNXDE91Sjom8GNuSzzuTtYm8q8q8ib/ACqTgzDNwxPdUo6NvAibks87k7WJvKvKvIm/yqdE4asdvw/ao7dbouBG3W9691I7e5y71OlwDAK8Qr4yXVGvjzLxZzOkGkFGHUcVFrkfw534IYZsdvw9ao7dbouCxut717qR29zl3qZIkglKKOiKhUULJLYRXJJXLW663m3tYQBAehREAAFyIABUuRAAKlyAABciFAUrXSnj9La2Wy2WVFrl7Wedq/EfZT7Xo6dmFf38NhC5pnq+Le5GbY2M17Moolr7udk6U8fNtjZLLZZkWuVODPO1dUH2U+36OnZSznK5yucqq5VzVVXWocqucrnKqqq5qq7yCIsVxWbEpuMk2ci5EvrayVcNw2LD4uLj28r3/XIgADWGxBv2jHAkl8lZdLox0dsYubGLqWoVNyfZ5V8Sb1SdGGBH3yVl0urHMtjF7Ri6lqFTcn2eVd+xN6peEUbIomRRMayNiI1rWpkjUTYiIdto5o594yurpeTyLfzvm7+jbyWPY9xOdvbvyuV7uZc/d07IijjhiZFExscbGo1rWpkjUTYiIfolSCScsjg88wQSQVKggkgFyAACLkCCSCqLkCCSCpcDQNONHTzYUirHtak9PUNSN2/J2aK30L4je6meGmp5KiolZFFG1XPe5ckaibVVSidJmMnYkq20lIisttO9Vjz1LK7Zw15NWeSc/k5vSi+ggsa4pNdVayS8fcbvArWWa6pro2U62/D3mmgAiEkUAAAAAAGz6LOP1r79/wCW41g2fRZx+tffv/LcZ+FevQ9envRi33q0nVfcdBKAoJ0IyQABUqiCk9NlzWrxSy3td8HRRImX235OVfJwfIXYc14sqlrcT3OqVc0kqpFb3vCVE82Rxum1y47KmJftP4LX35HRaOwqu4qrf7K7/pmLABFp2gAAAAAAAAAAAAAAAPTaqyW3XKmrofjKeVsjefJc8jzAuordFSqp2oo0qlkzp6mmjqKeOeJc45GI9q8qKmaH0Nd0b1K1eCbXI5c1bEsX3HK1PMiGxE/Wk/3iCiVftJPtWZH8tHFyVUbnkQADILUQUrpnpUgxgk6Jqqadj1XlVM2+hqF1FW6d4USa01CbXNlYvi4Kp6VOY0xhUmF1Vflafxy8Ta4RXwblLfn8ysTaNFlIlVjei4SZth4cq+Jq5edUNXLA0HQo7ENbOqfF0vBT+JzfYRrgMKmxKGl/mT7NfgdJfV8C3rfMW+ACczjEQACqLkQc74uuS3bEldXcLNskqpH3iam+ZEL4xPUrR4duNU12ToqaRzV+1wVy8+RzkR1p5dPKG3WzXU+5eJvsGj86v3AAEcm9AAAAAAAAAAAAAAABs+jG4rb8X0qKuUdVnTv/AIu5/qRDWD60sz6aqiqI1yfE9HtXnRc0MqxuXa3Mcy/ZaZZJRw6HTvOkgRG9skbZGrm1yIqLzEn0InmcwCCSCqLkCotNPGim8Cb13lulQ6aeNNN4EzrvOT019lvrIzrH0po4AIcN0bvoY401HgT+uwt0qLQxxpqPAn9dhbpMehXstdZmovPSgKAp1xjEGLxdxWuvgcvUUyhi8XcVrr4HL1FMa+9Wk6r7j0o85FAAA+dzeAAAAAAAAAGTwpxotXhkXXQvxCg8KcaLV4ZF10L8QlT7P/Vpusu4w7nagACQEeCIABUuRQGIf+fuPhUvXU8B78Q/8/cfCpeup4D5yu/T19L7zYLYAAY5UAAAG1aLKbs+LopFTNKeJ8nm4P8Acaqb9oaizuFwny7iJjPKqr/abzRqFTYrBS/zZ9mvwLathZpBJBPZ4ggkgIuIcqNarnLkiJmqlB3J1VW3Coq3wy8KaV0i5tXeuZfpBzukOAPGaY6XJwFTnyZ555c62eJenkc99gn/AGMn3VHYJ/2Mn3VOhEBzH4d0/wC4/wCv/wBF2Zz32Cf9jJ91R2Cf9jJ91ToMKV/Dun/cf9f/AKKnPnYJ/wBjJ91R2Cf9jJ91ToNCB+HVP+4/6/8A0VyOfewT/sZPuqOwT/sZPuqdBAfh1T/uP+v/ANFeCc+9gn/YyfdUdgn/AGMn3VOgQPw6p/3H/X/6K8E5+7BP+xk+6o7BP+xk+6p0ACv4dU/7j/r/APRXgHP/AGCf9jJ91S8rBUurLJRVL8+HJC1X5/Oy1+fM9wOh0e0Z/QsldSl4SqS1ZZbOXa+cvpp4JAAOqPREAAqXIqHSTTpBiyociZJMxkieTJfOimtm66XIsrzSTfOp+D5HL7TSj5+0khUOKz0r8zfbr8TErWVTNk0a8bqbvJOqpbpUWjXjdTd5J1VLdJK+z/2ZV133UmTB5pAAO4MhEAAqXIqPSNWrV4onYjs2U7Uib4kzXzqprh6LlP7puNTU559llc/yqqnnPm7Erp3d3LO/2qm/jq+BrK3wqmwADCLQAAAAAAAAAAADe9Enx1x72P0uN/NA0SfHXHvY/S438nfQr2LD/N/Uzc2nokQADqzLRBj8STLT2CvmRcnNgfkvIqpkhkDCY8Xg4Trl+y1P62mBikjisZpFtVNT7Ey2R5UVPmKiAB82HOgAAAAAAAAAAAAszRk7hYcenzahyeZq+srMsrRfxem8Kd1Wna6AvLF11avA2GGen9xtIAJwOjBBJBUuR+XsY/LhJnkD9AtdFL1tFckUaAD5bOJAAABnMGYZuGKLqlHRt4ETclnncnaxN9a8ib/KpOC8MXDFF1Sko28CFmSzzuTtYm+teRN/Rmp0VhuyW/D9qjt1ui4EbNbnL3Ujt7nLvVTpcAwCvEKuNl1Rr48y8WcxpBpBRh1PFRa5H8Od+CIw1Y7fh+1R263RcCNutzl7qR29zl3qZIAlKOOiKlUULJLYiK5JK5anXW829rBBJBei1BAEBUuRAABciAAVLkQACpcgAVnpUx+lvSWyWSZFrF7WoqGr8Tytavzufd07MK/v4bCFzTPV8W9yM6wsZr6ZRRLX8Et7J0p4/S2pJZbJMi1q9rPO1fifst+1z7unZS7lVzlc5VVVXNVXeHKrlVVVVVdaqu8giLFMUmxKbjJNnIuRL62slbDcNhw+Hi49vK+V/XIgADWGxBv+jDAj75Ky63WNzLYxc2MXUtQqbu95V37E35TovwG+9yMut1jcy2MXNjF1LUKn9vKu/YnNd8UbIo2xRMayNiI1rWpkjUTYiJyHbaOaN8fldXS8nkW/nfN39G3kMex/ic7e3flcr3cy5+7p2Io2RRNiiY2ONiI1rWpkjUTYiIfpAEJISyOD2hSCVIKlQQSQVLgQSQC5AABFyBBJBVFyB8qqeGmp5KiolZFDG1XPe5ckaibVVRUzw0tPJUVErIoY2q573rkjUTepRmknG02IqhaGhc+K1xu1JsWZU+U7m5E8a69moxnGYcMh4VWup7Fv/wAG0wzDZL6Tg06qVtf1yjSRjabENQtDQufFa43ak2LMqfKdzcieNdezSgCH7y8mvZnNM82/rJcxI9tbR20ajjWSQABinuAAAAAADZ9FnH619+/8txrBs+izj9a+/f8AluM/CvXoevT3oxb71aTqvuOglAUE6EZIAAqVRCnLMjuHI5y7XKqnUynLdQxY55I1TJWuVuXQpH2nmeUH83/k6vRn977vE+YAI8OrAAAAAAAAAAAAAAAAAALu0NScPBbW59xUSN9C+s3Q0nQwxW4MR2Xd1MjvQnqN2JywHP8ARsGf5UcNf+s19LIABtjFRBXWnSPO0W6X5s7m+Vv/AIWKV7pzciWKgZnrWqz8jV9po9JknhU2e5d6NhhvrNH1yFQllaCcvdl11a+xx+lxWpZGgtyJcrmzesLF8jl9pGWizyxaH3/0s6XEvVa/rlLXABNZyCIABVFyNd0ku4OCLmuf/W1PK9qFBl+6RmdkwTdG5Z5RIvkci+ooIivTvP77H1fFnSYP6Grp8EAAcQbcAAAAAAAAAAAAAAAAAA6Jw7J2XD9ulzz4dJE7ysQ9x4MNM7Hh22RqmXBpIk8jEPefQ9rnxFGe5dxy9XnMEEkGQggVDpp40U3gTeu8t4qHTTxopvAm9d5yemvst9ZGdY+lNHABDhujd9DHGmo8Cf12FulRaGONNR4E/rsLdJj0K9lrrM1F56UBQFOuMYgxeLuK118Dl6imUMXi7itdfA5eopjX3q0nVfcelHnIoAAHzubwAAAAAAAAAyeFONFq8Mi66F+IUHhTjRavDIuuhfiEqfZ/6tN1l3GHc7UAASAjwRAAKlyKAxD/AM/cfCpeup4D34h/5+4+FS9dTwHzld+nr6X3mwWwAAxyoAAALG0LZZXbl+B/vK5LD0Lu+FujeVsS9f2nS6HvLGYf5v6WW17CyCCSCcjxBBJARcCCSCpcggCAFyICgKC4IQShBcXIAAFyIAALkQACqLkAAC4gAAqiAAVLkV5phZlJbH8qSp5OD7TQCwNMLkztjN6dlVf6CvyCdMcv0zNl/wDn+mkxpfOZsmjXjdTd5J1VLdKi0a8bqbvJOqpbp3/2f+zKuu+6k94PNIAB3BkIg/E68GB7uRqr5j9nyq/1WXvHegpW8qWVKFAB8xmrAAAAAAAAAAAAAAAN70SfHXHvY/S4380DRJ8dce9j9Ljfyd9CvYsP839TNzaeiRAAOrMtEGCx/wAUa7+D8xpnTBY/4o138H5jTV437NuOpX/Syyb0dXQypAAfOJzwAAAAAAAAAAAALK0X8XpvCndVpWpZWi/i9N4U7qtO00C9rrq1Gwwz0/uNpABOJ0YIJIKlyAABUo0AHyycSDPYKwvX4ouqUlInY4WZLPO5O1ib61Xcm/ozUYJwvcMU3VKSkTscDMlqKhU7WJvrVdyb+jNTorDtlt9gtcdut0KRxM1ucvdPdvc5d6qdLgGAVYhVxsuqNfHmXi/pcvpDpDRh1PFRa5H8Od+C+nGG7Jb7Bao7dbouBEzW5y91I7e5y71UyQBKUcdMdKooWSWwiqSSuWt11vNvayAAXloIJICLkEAQFS5EAAFyIABUuRABWWlTH6UCS2OxzZ1ettRUNX4nla1fncq7unZhYhiENhC5pnq+Le5GdYWE19Moolr+CW9jSpj9Lektksc2dYva1FQ1fieVrV+dz7unZTKqqqqqqqq7VUKqqqqq5qu1SCIsUxSbEpuMk2ci5EvrayWMMwyHD4eLj28r5W/rYgADWmxBYGi/Ab73Iy63aNzLYxc2MXUtQqf28q79iE6L8BvvcjLtdo3MtrVzjjXUtQqf28q79iF3xMZFG2ONjWMYiNa1qZI1E2IiHbaOaOcfldXS8nkW/nfN39G3j8fx/ic7a2flcr3cy5+7p2I42RRtiiY1jGIjWtamSNRNiIhJJBJCWRwW0BAEBVBSCVIKlwIJIKlwIJIBcgAAi5A+VVPDS08lRUSsihjarnveuSNRN6iqnhpaaSpqZWRQxtVz3vXJGom9SitJGNpsRVK0VEr4rXG7tW7FmVPlO5uRPHt2ajGMZhwuHhVa6nsW/wDwbTDMMkv5ODTqpW1/XKNJGNpsRVC0VE58VrjdqTYsyp8p3NyJ49uzSwCILy8mvJnNM82/rJcxJNtbR20ajjWSQABinuAAAAAAAAADZ9FnH619+/8ALcawbPos4/Wvv3/luM/CvXoevT3oxb71aTqvuOglAUE6EZIAAqVRBzdjOlWixZdKdW8FG1UitT7KrmnmVDpEpbTfbFpsSw3Jrfg6yJM1+2zUvm4Jx2mts5LKmVfsP4PV35HQ6OzKi4dD/aXd9M0AAEWHagAAAAAAAAAAAAAAAA9Nqo5bjc6agh+MqJWxt5s1yzLqKHXUqadrKNqlZsvbRtSrSYItkbm5OfGsq8/Dcrk8yobGfOmhZT08VPEmUcTEY1ORETJD6E/WkH3eCiFfspLsWRH8snGSVV73mQADILUQVjp3mTsdpp0XWqyvX+lE9KlnFM6a6tJsVRUzVzSnpmoqcjnKq+jgnNaXzKPC61+ZpfHPwNphFHCuU92ZopvmhGZGYoqYVXVJSOy6Uc1fRmaGbLoyq0pMbW9yrk2Rzol5+E1UTz5EY4HMocRhrf5l8dR017Rw7etcxfQAJ1OLRAAKouR4MQ0y1tir6RqZumppGNTnVqonnOcDp056xpbVtWJ6+jyyYkqvj7x3bN8y5eIjzTy1bphuFyZp968Te4NJrqo95hwARub4AAAAAAAAAAAAAAAH0poX1FTFTxpm+V6ManOq5IfM2fRjbluGL6VypnHS51D173uf6lQyrG2d1c0QU/tNIskr4FDqfIXdCxsUTI2pk1jUanQh+gD6ESy1I5gEEkFUXIFQ6aeNFN4E3rvLeKi008aKbwJvXecnpr7LfSjOsfSmjAAhw3Ru+hjjTUeBP67C3SotDHGmo8Cf12Fukx6Fey11mai89KAoCnXGMQYvF3Fa6+By9RTKGLxdxWuvgcvUUxr71aTqvuPSjzkUAAD53N4AAAAAAAAAZPCnGi1eGRddC/EKDwpxotXhkXXQvxCVPs/9Wm6y7jDudqAAJAR4IgAFS5FAYh/5+4+FS9dTwHvxD/z9x8Kl66ngPnK79PX0vvNgtgABjlQAAAb1oblyvNbD8+nR3kcif3Gimz6Man3Pi+maq5JMx8a+TNPOiG60cmUOKQVP8yXbq8SlWwuQgkgn08AQSQEXAgkp674lxNQXSqonXSXOGVzNbG60RdS7OQ0uNY7DhFFFc1LaqzWrLxaLksy4EBSv6YYk+tJPuM9g/TDEn1pJ9xnsOf8AxAw/+HX2U/3F+RdIUpb9MMSfWkn3GewfphiT60k+4z2D8QMP/h19lP8AcVLpQgpf9MMSfWkn3G+wfphiT60k+4z2FfxBw/8Ah19lP9xXMugFLfpfiT60k+432D9L8SfWkn3G+wfiDh/8Ovsp/uK8IugFL/pfiT60k+4z2D9L8SfWkn3G+wfiDh/8Ovsp/uK8JFzgpj9L8R/Wkn3G+wfpfiP60k+432D8QcP/AIdfZT/cXcNFzgpj9L8R/Wkn3G+wfpfiP60k+432FfxCw/8Ah19lP9xXjEXMCmf0uxH9aSfcb7B+l2I/rST7jfYPxCw/+HX2U/3FeNRcoKa/S7Ef1pJ9xvsH6XYj+tJPuN9g/ELD/wCHX2U/3FeORmNLkvCvVJBn3FPwvK5fYaUeq5V9Zcqn3TWzuml4KN4Soiak6DykZ4zfU399Jc0rJVPVnty2HjU83mbJo143U3eSdVS3SotGvG6m7yTqqW6Sl9n/ALMq677qTJg80gAHcGQiD5Vf6rL3jvQfU+VX+qy9470FsnmMqUKAD5kNWAAAAAAAAAAAAAAAb3ok+OuPex+lxv5oGiT46497H6XG/k76FexYf5v6mbm09EiAAdWZaIMFj/ijXfwfmNM6YLH/ABRrv4PzGmrxv2bcdSv+llk3o6uhlSAA+cTngAAAAAAAAAAAAWVov4vTeFO6rStSytF/F6bwp3VadpoF7XXVqNhhnp/cbSACcTowQSQVLkAACpRpn8E4WuGKbolLSp2OBmS1FQqdrG31qu5PVmowRhavxTdUpaVFjp2ZLUVCp2sbfWq7k9WanRWHbNQWG1xW63QpHCzWqr3T3b3OXeqnz9gGAVX9XGy6o18eZc29/SiDSHSKjDqeJh1yv/rzvn3L3vnYdstvsFqit1uhSOJmtVXunu3ucu9VMgSQSlHHTHSqKFkkRTXJXLU663m3tYABeUIAAKggkgIuQQBAVLkQAAXIgArDSppASiSWx2ObOq1tqKli/FcrWr87lXd07MLEMQhsIXLK9XIuVvcjPw+wmvplFEvklvY0q6QEoUlsdjmzq1zbUVDF+K5WtX53Ku7p2U0qqqqqrmqhVVVzVc1IIjxTFJsRm4yTZyLkS+trJZwzDIcPh4uPbyvlb+tiAANabEFhaL8BPvUjLtdo3MtrVzjjXUtQqf28+/Yg0X4CfepGXa7RuZbWrnHGupahU/t595d8TGRxtjjY1jGojWtamSIibERDttHNHOPyurpeTyLfzvm7+jbx2P6QcTnbWz8rle7mXP3dOxGxkUbY42NYxiI1rWpkiImxEQkAkdajgQQSQVKoBAEBcgpBKkFS4EEkFS4EEkAuQPlVVEFLTSVNTKyKGNque965I1E3qTV1EFJTSVNTKyGGJque965I1E3lEaSMbT4jqVo6NXw2uN3at2LMqfKdzcievZp8YxmHDIuFVrqexb/8G1wvDJL+Tg06qVtf1yk6SMbT4jqVoqNXxWuJ3at2LMqfKdzcievZpYBEF5eTXkzmmebf1kuYkq2to7aNRxrJIAAxj3AAAAAAAAAAAABs+izj9a+/f+W41g2fRZx+tffv/LcZ+FevQ9envRi33q0nVfcdBKAoJ0IyQABUqiDV9JljW+YWnjiZwqqm+HgyTWqomtvjTPx5G0EHhd21F1DVDJsqWR7wTVQyKSnamcsA3jSxhZ9muzrnSR/7Creq6k1RSLrVvQutU8abjRyDb6ylsp6oJVrXx5/eSRbXFFxEpKNjAAMQ9wAAAAAAAAAAAAWLoUsi1FzmvczPgqZOxwqqbZFTWviTrIaRYrXV3m6Q26iZwpZV2rsam9y8yHQ1gtdPZbRT22mTtIW5K7LW521XLzqus7DRDCarq6+81ryKPjVydm3sNNjF4oouKpeuruPaSQSSwcmiAAC5EHOuMLh76YnuFcjuEySZUYvKxvat8yIXbj26JaMKV1UjuDK5nYouXhu1IqdGtfEc+Edad3ibitV1n3LxOjwOHVVK+j5+APtRVD6SsgqovjIZGyN6UXNPQfEEe01Olprab9rNZM6apJ46qlhqYlzjlY17F5UVM0PqafokuiXDCcdM92c1E5YXcvB2tXyav4TcCfbC6pvLaien9pJ/PsZxE0TikqofIyAAZqLEQVvpqsqy0tPfIGZuh+BnyT5Kr2q+Jc08aFkHxraaCto5qSpYj4ZmKx7V3oqGuxbD6cQtK7erl2cz5PrcZNtM4JVWjmgGXxbYqnD94koZ83Rr20MuWqRm5enlQxBBU8EkElUUiyqWpo7CitV0qqnYwADyLgAAAAAAAAAAAAXFojsy2+wuuMzMp61Ucmaa0jTufLrXxoaBgLDkuILu1r2qlFAqOqH8qbmpzr6My82NaxjWMajWtTJERMkRCQtCMIqqrd9ItS1U9PK/ds7dxq8RnWXFr3kgAkw1KBBJBVFyBUOmnjTTeBM67y3iotNPGim8Cb13nJ6a+y30ozrH0powAIcN0bvoY401HgT+uwt0qLQxxpqPAn9dhbpMehXstdZmovPSgKAp1xjEGLxdxWuvgcvUUyhi8Wpnha6+By9RTGvvVpOq+49KPORQAAPnc3gAAAAAAAABk8KcaLV4ZF10L8QoPCnGi1eGRddC/EJU+z/1abrLuMO52oAAkBHgiAAVLkUBiH/n7j4VL11PAe/EWrEFxT/+uXrqeA+crv09fS+82C2AAGOVAAAB6rRVrQ3SlrE/6JmydKIuaoeUF8ddUdarp2rWDoprmuajmqitVM0VN6A1/R7cUuOFqVVdnJTp2CTpbs82RsB9FWV1Td29E9GypJ9p4ZZMEEkGUioKs0tWxae8R3KNvwVUzgvXke3V50y8ilpmLxPaYr1Z5qGTJrlThRPX5D02L6uhVNJpHhf6TsK4afOWunpXz1r3lyKKB9aunmpKmSmqI1jlicrXtXcqHyIEqpdLdNSyaPQAAoAAAAAAAAAAAAAAAAAAAAAAAADZNGvG6m7yTqqW6VFo143U3eSdVS3SZfs/9mVdd91JlweaQADuDIRB8qv9Vl7x3oPqfKr/AFWXvHegtk8xlShQAfMhqwAAAAAAAAAAAAAADe9Enx1x72P0uN/NA0SfHXHvY/S438nfQr2LD/N/Uzc2nokQADqzLRBgsf8AFGu/g/MaZ0wWP+KNd/B+Y01eN+zbjqV/0ssm9HV0MqQAHzic8AAAAAAAAAAAACytF/F6bwp3VaVqWVov4vTeFO6rTtNAva66tRsMM9P7jaQATidGCCSCpcgAAVN0wnZaWwWGmttKxqIxiLI9Nsj1TtnLy5r5sjKGi6Kca01+tsVrq3pHdKaNGqjl+PaiZcJOflTx9G9HCYdPBPbUVW/m5dnN7j5TxK3uILqui487PXz8/vBBJBnGGgACpcQAAVBBJARcggCAqXIgAq3SrpBSkSWxWKb/AHOttTUsX4vla1fncq7unZg4hiENhC5ZX0Llb3I2GH4fNfzKKJdL5Et7J0q6QEo0lsdim/3OttTUsX4rla1fncq7unZTSqqrmutQutc1BEeJ4nNiM3Gy7ORciX1tZLWGYZDh0PFx7eV8rYABrjYg2HR3aYL3jCgoKpM6dXK+VvzmtarsvHll4zXjIYcu1RY73S3WlRFkp38LgrscipkrV6UVUMizrjouKKpVnSms+jPWY93TJXBXTE8qmnl05ajqFjGRxtjjY1jGoiNa1MkRE2Ih+jF4Yv1BiG1MuFBJm1dUka91G7e1yf5mZQnGGSiWhVxvNPYQzJHXHW6K1k1tIAB6otBBJALkAgCAuQUglSCpcCCSCpcD41dRBSU0lTUyshhiarnvcuSNRN5NXUQUlLJVVMrIYYmq573LkjUTeUPpHxtPiSqWkpFfDa4ndozYsqp8p3qTd0mmxnGYcMi4VWup7Fv/AMG1wvC5L+TKnVStr+uUnSPjafEdStHRq+G1xu7VmxZVT5TvUnrNMAIhvLya8mc0zzb+slzEmW1tHbRqKJZJAAGMe4AAAAAAAAAAAAAAANn0WcfrX37/AMtxrBs+izj9a+/f+W4z8K9eh69PejFvvVpOq+46CUBQToRkgACpVEEEkFS5HnudDS3Kgmoa2JssEzeC9q/5qXnKExxhOuw1WrwkdNQyOXsE6JqX7LuR3p3HQZ8K6lpq2lkpauBk8EiZPY9M0VDRY5gUWKx69Va2PwfN3G0w7Eq7KrfS9qOXwWPjLRlVUrpKuwKtTBtWmcvwjO9X5SefpK7nilgldDPG+KRi5OY9qoqLzopE1/hlzYScCenLn5H0M7e2u4bmnhRvPvPwADAMkAAAAAAHptlDV3KtjoqGB888i5NY30ryJzmdwrgm9X9zZGxLSUa7aiZqoip9lNrvRzlyYWw1bMO0fYaKLhSuT4Wd+t8nj3JzIdNgujFziFSrkXAj38r6F47Ok1d9isVsnTTrq3fM8WAcKwYat68Pgy18yfDypsT7LeZPP5MtlAJatbWK1hphiWVKOQllrmrddbzbIJIJMgtRABisV3mGw2OouMuSuYnBiYvy3r3Kf5uRTzmmohjqkreSSzZ6UUOupU07WVtppvSVV0hs0L846ROHNlsWRU1J4k6yleH1q55qqqlqah6ySyvV73LtVVXNVPkQVil9Vf3VdxVyvVzLkXYd1bQKCJRrkAAMA9zbtFN5S1YnZBK/g09aiQvz2I75C+XV/EpeJzCiqioqKqKmxUL70e39t/w/HLI9Fq4Mo6hN/CTY7xpr6c+QkfQjFE6arKt69tPivHtOfxi21qZdDNiABIiNIiAAC5GGxfh+kxFanUk6IyVuboJstcbvYu9Cir7aK6y3B9FXwrHI3W1U1tenzmrvQ6OUx1/stuvlCtJcIEkbtY5NT415WruOW0h0bjxNcbG+DIuXkfM/Bmysr6q3fBq10nOYNuxXgO72ZzpqZjq+j29kib27U+031pmnQaiRPeWVxZScXPS6X9bN/uOjilolp4VDzAAMU9AAAAAS1rnuRrWq5yrkiImaqoBBl8L4fr8QV6U1GzJjcllmcnaxpz8/IhsOE9HlxuKsqbrw6Gl28BU+FenR8npXyFrWu30Vro2UdBTsghZsa1Nq8qrvXnU7PAtEZ7ypS3SdMe7lfyXP2bzX3N/TH5NGtnzsNppLLbIqCiZwY2a3OXunu3uXnU9wBLEUVEVCooWSWpI0jbqebIABeVQIJIKouQKi008aKbwJvXeW6VDpp4003gTOu85PTX2W+sjOsfSmjgAhw3Ruuhx3BxXKnzqR6f1NX1FvlKaLJkhxpSNVcklZIz+lV9RdZL+g1aqw1rdU+5PxNTerKQBQFOyMUg8t4gWqtNZTNTNZoHxonS1UPUC2ShV0ul7GXJ5PM5sBtWkXDk9nu8tXFGq0NS9XxuRNTHLrVi8nNzeM1U+e76zlsp6oJVk6X9PoZvKK1Ws0AAYhcAAAAAAZHDLuBiS2O5KyJf60L+Q52opewVkE/wCzka/yLmdEoqKiKi5opJ/2fVpxT0bmn25/IxLnagACRUY6IABUuRRONYFpsWXONyZZ1Dn+J3bJ6TDll6V8PTTube6ONXqxnBqWNTXkmx/qXxc5WhAmkGHyWN/JRWtTba503mvl0mdRVnSAAaUvAAAAAANz0UXZKO9Pt8r8oqxuTc9iSJs8qZp5C1zniGR8MrJYnKyRjkc1ybUVNil44UvEd7ssNa1USXLgTNT5L02+3oUlTQPFlJDVY1vXTrp6HtXuev38x51rlMsQSQSGi0EEkFS5GmaQ8KrdI1uVvZnWsbk9if8Aa1P7k8+zkKre1zHK1zVa5FyVFTJUU6HQ1XGODqa9Z1dIrKau3uy7WTvst/P6SP8ASjRJ3dTu7NeXy07+dc+/f07b0yoQe272qvtNSsFfTPhd8lV7l3Oi7FPERXLFXFW6JE01tT1MqAAeYAAAAAAAPrSU1RV1DaelhfNK7uWMbmqli4SwKymcytvPBklTW2nTW1q/aXevNs6Tb4Tgl3isnAgp1ctT2L63bSqTZjsA4RSr4NzusP8At9sMLk+M+0vNzb+jbtl7wlZbnDwfcrKWVE7WWBqNVOlE1KZ5CSZbHRuwtLT7s6FUntbWtvfzc2Ww91SksimcR4UulmV0j4/dFKmyaNNSJ9pNrfRzmBOglRFTJUzRTUsSYHt9w4U9BwaKpXXkifBuXnTd4vIcZjOgdVGcuHvNfle33Pl9/ayyqPcVUD33m0XC0T9hrqd0efcv2td0KeAjqaGSCtxyUtVLanqZ5AAHmDZNGvG6m7yTqqW6VFo143U3eSdVS3SZfs/9mVdd91JlweaQADuDIRB8qv8AVZe8d6D6nyq/1WXvHegtk8xlShQAfMhqwAAAAAAAAAAAAAADe9Enx1x72P0uN/NA0SfHXHvY/S438nfQr2LD/N/Uzc2nokQADqzLRBgsf8Ua7+D8xpnTBY/4o138H5jTV437NuOpX/Syyb0dXQypAAfOJzwAAAAAAAAAAAALK0X8XpvCndVpWpZWi/i9N4U7qtO00C9rrq1Gwwz0/uNpABOJ0YIJIKlyAABUpKkqJ6SqjqqWV8M0Tkcx7FyVqpvQv7RljqDEtMlFWqyG7RN7ZuxJkT5TeflT1bOfD60lRPSVMdTTSvhmicjmPYuStVN6HzhhGLy4bLwqddL2rf8A5IwxnBocUh4NWqpbHu/wdakGk6MsdQYlpUoq1zIbtE3tm7EmRPlN5+VPVs3Ylm0u4ruJSxPNP6yZEF3ZzWczhmWTX1muYAAyjHIAAKggkgIuQQBCq9K2kH3N2WxWGf4fW2pqWL8XysavzuVd3TswsQxCGwhcsr6Fyt7kbDDsPmv5lFEul8iW9jSrpB9y9lsVim/3GtlTUsX4vlY1fncq7unZTgBEeJ4nNiM3GyvoXIkS5hmGQ4dDxUS6XytgAGuNiAAAAAAZjCWIrhhq6trqF+bV1TQuXtZW8i+pdx0Nhe/W/ENqZX0EmbV1SRr3Ubt7XJ/mZzCZjCWIrhhu6trqF+bVySaFy9rK3kX1LuOkwDH68Or4uTXG/hzrxRz+OYHRf0cZHqkXx5n4M6aBi8L3634itTK+gkzRdUka91G7e1U/zMyhK0UtEtCroeaexkZSR1xVuitZNAgkg9CiAQBAXIKQSpBUuB8aypgo6WSqqpWQwxNVz3vXJGograqnoqSSrqpmQwRNVz3uXJGoUPpHxtUYkqVpKVXw2uJ3aMXUsq/Od6k3GnxnGYcMi4VWut7F9chtsLwqXEJMlqpW1/XKNI+Np8SVK0lIr4bXE7tGbFlVPlO9SbjTQCIbu7mvJXNM82/rVzEm21tHaxqKJZJAAGMe4AAAAAAAAAAAAAAAAAANn0WcfrX37/y3GsGz6LOP1r79/wCW4z8K9eh69PejFvvVpOq+46CUBQToRkgACpVEEEnltddS3KghrqOVJIJm8Jjk9C86bMijqpVSpz1/XzL1S8s+Q9JBJBcVJMXe7DZ70zg3OghnVEyR6pk9vQ5NaGUIPOWKiWl0SUpp8j1npRXVQ+FS8mVrddE9DIrn2y5zU+9GTMR6dGaZKnnNeqdFmI4s1imoJ03cGVyL52l1kGguNE8Mmeao4PQ33a0bWLGruhZcLPpRRTtG2K0XJKSBedJ2+0+0OjHE8jsnto4ud83sRS70IMVaFYcntq7V8j3/AE9dPkXZ/kqm26Jp1VFuV3jYm9tPGrs/G7LLyG42PA+HLQrZIqJKiZuyWoXhrny5bE8SGyhTa2ej+HWj4UcSz3vW/js9xizYlczLKqvVzaiECkoQpukYZAAKlSCSCQXIhVRrVcqoiJrVV3FGaTcTe/8Ad+wUr87fSqrYstkjt7/UnN0myaWMYIjJMP2ubNV7WrlauxP2aL6fJylWkaaX48pm7KB+SvOe97vdy8/QdPhFg6Fx1a18nzAAOCN8AAADO4IxBLh29x1acJ1O/tKiNPlM5elNqf8Apgge1vcSW0tMsbyqpeaLJKKZKXTVsZ01Szw1NPHUU8jZIpWo9j27HIuxT6FP6L8Ypa5W2e5yZUMjvgpHL8S5dy/ZXzL4y4NSpmmwm/BsWixS3UtGqpbVufy3HIXVrVbScF7OQgAG2PBBSCVIBVAwV9wlYbwrpKuhY2Z22aHtH58q5al8eZnQeM9tDc0cCalVLc1mesddVDzpeRWFy0VLmrrbdUy3MqI/7m+ww0+jTEka5MWim52TKnpRC5wc9PodhcrzVLp6G/HMzqMSnpWt5lI/6d4ozy9yQpz9nb7T0U+jPEUi/CSUMKfalVfQilzEHhToRhqet1P3r5Hp+k5nuK2tmiyBqtdcro+TlZAzg/1Ln6DcrJhyy2bJaCgjjkyy7K7tn/eXWniMuQbqywOwsnnDEk971vteZ4SXUsuqqoEEkG3PFAA/FRLFBA+eZ7Y442q57nLkjUTaobSWbLkfoHxoKmKtooKyHPsU8bZGZpkvBVM0PsUpqVSVS2Muyy1AgkguRcgVDpp4003gTOu8t4qHTTxopvAm9d5yemvst9ZGdY+lNHABDhuj34drEt9+oa1y5NhnY5/e56/NmdC7jmsvbAN0S7YXpJ3ORZom9hl5eE3Vn40yXxkiaA3qprltW9uVS92p+Br76jUqjPBQFJNNeQACpcfOeKKeF0M8bJY3pk5j2oqKnOimr3HR/h2rer2Qz0jl29gkyTyORUTxG1gw7vD7W8WU8aq6UX0V1U7GaC/RhbVd2lyq2pztap+f9MKD60qfuNLAINZ+q2Ev9yu1/M9lPJvNA/0woPrSp+40f6YUH1pU/cab+B+quEfwV2v5lynk3lO42wW+wUjK6nqlqadXIx6Obk5irsXnT/w1AufSpxNqf3kfWQpgjLSzDoMPv+Lt1lS6U8u1eBmwVuqnNgvvCdYlfhu31SLmroGo5ftJqd50UoQtDQ5dEloam0yO7eF3ZYk5Wrt8i9YztBr1QX7hqeqtZe9a18MylxTnTmb+ACYEYaIABUuRCmv3bB1guT1kko0glXWr4F4Cr4tnmNgUIY1zZwXVPAnoVS51mXptbDRZdGlrVfgrhWNT7XBd6kPn/pnQ/WdT9xpvykGoei2EvXxC7X8y9SVbzQv9M6H6zqfuNI/0zofrOp+4034gfqphH8Bdr+Zcq6t5Wl90dpSW2aqoK580kLVescjEThImtclTeV+dCXD9QqP3TvQc9kf6Z4Ra4dLE7angqpPNa+TLf0nrRU3tBsWA8QLY7t8M5fcdRk2ZPm8jvF6MzXQcnZ3ctnPTPE8qqXn9dJ6PWdEMe17GvY5HNcmbVRc0VOUkrLRzixKRWWe5y5U6rlBK5fi1+avNyLu6Nlmk84Ni8OK2ymi28q5U/rY+U8msmCCSDbFUEAQAuR8KylpqyB0FXBHPE7ax7UVDUrvo9tVTwn0E0tE9fk92zyLr85uYU199hVnfrK4jVXPy9q1lxUlfgC/U6qsDYKtv/wCcmS+R2Rh58PX2BVSS0VurarYVcnlQvNCDlrjQCwrecVdVPY13Z/ErkUN703X6srfwHew+jLHenqiNtFeuf/8AO7L0F6gxV9nlvyzPsRXglOUeCsRVKpnRJA1flSyImXiTNfMbDa9HDWuR9zr+Em+OBuX9S+wsEG2tNCMLt3nWnW//ANPV2LL45lypR4bRabdaoVioKVkKL3Tk1ud0qutT2gHWQxRw0KiOlJLkWpF6AAPQvIAAKo+FZTU9XTPp6qJksT0yc16ZoURVtjZVSshdw42vcjHcqZ6lLB0jYnSJslmt8nwi6qmRq9ynzE5+XydFckP6dYnb3VzRBCs3Rnm+d8nu7/eeMtSbyAAOEPI2TRrxupu8k6qlulRaNeN1N3knVUt0mX7P/ZlXXfdSZcHmkAA7gyEQfKr/AFWXvHeg+p8qv9Vl7x3oLZPMZUoUAHzIasAAAAAAAAAAAAAAA3vRJ8dce9j9LjfzQNEnx1x72P0uN/J30K9iw/zf1M3Np6JEAA6sy0QYLH/FGu/g/MaZ0wWP+KNd/B+Y01eN+zbjqV/0ssm9HV0MqQAHzic8AAAAAAAAAAAACytF/F6bwp3VaVqWVov4vTeFO6rTtNAva66tRsMM9P7jaQATidGCCSCpcgAAVKNAB8snEn1pKiekqY6mmlfDNE5HMexclaqb0Uv3RljqDEtMlDXOZDdYm9s3YkyJ8pvPyp49mzn0+tJUT0lTHU00r4ZonI5j2LkrVTeht8IxeXDZeFTrpe1b/wDJp8ZwaHFIeDVqqWx7v8HWgNI0ZY6gxJTJQ1zmQ3WJvbN2JOifKbz8qeNNWzdyWbS7ivIlLC80/rJ85EN5ZzWczhmWTX1muYgAGUYwIJKp0raQewdlsVhn+G1sqapi9xysYvLyru2bdmDiGIw4fC5ZX0Llb3I2OHYdNiEyiiXS+RLexpW0g+50lsVhn+G1sqali9xysavLyru6dlOgESYnic2IzOWV9C5EiXcMwyHDoVFEul8rYABrjYgAAAAAAAAAAAGYwliGvw3dW11C/Nq6poVXtZW8i+pdx0Lhe/W/EVrZX0EmaLqkjXuo3fNVP8zOYjMYTxDcMN3VtdQvzRdUsTl7WVvIvqXcdJgGP14dXxcmuN/DnXijn8bwSi/p4yPVIvjzPwZ00QYvC9+t+IrUyvoJM0XVJGvdRu3tVP8AMzKErxS0TUKSN5p7GRpJHXFW6K1k0AgCF5RBT4VtVT0VJLV1czIYIm8J73LkjUJrqqnoqSWrq5mQwRNVz3vXJGoUJpGxrUYlq1pqZXw2uJ3wcexZF+c71JuNPjOMxYZFm9db2LxfMbfCsKkxCTJaqVtf1yk6R8a1GJataamV8Nrid8HHsWRfnO9SbjTgCIru7lu5XNM86mSdbW0dtGoolkkAAYx7gAAAAAAAAAAAAAAAAAAAAA2fRZx+tffv/LcawbPos4/Wvv3/AJbjPwr16Hr096MW+9Wk6r7joJQFBOhGSAAKlUQUTo5xjJh2vdS1jnPtk7+3RNaxO+eielPYXscsP7tek4fTC8ls5raaF5VLhf8AnU+Y6XAIKLiOaORZp5eJ1HTzQ1MEdRTyslikajmPauaORd6KfooXAeNa3DcyU8vCqba92b4c9bOVzORebYvnLtst2t95om1dtqmTxLty2tXkVNqL0m9wbHbfE4/J1VrbT8t6+ma+/wANls6teunkfzPcQSQbwwAQSQVLghBKEAuQCgKC5BCFJQhSqLiADzXOvorZSOq6+pjp4W7XvXLxJyrzIUqrpopdVTySLqU6nkj0Fb6R8etp0ktFjmR0/cz1LF1R8rWr87n3dOzB440hVN0bJQWdH0tE7tXyrqklT+1POvmNCI70g0tVadvZPVy1fL59m86XDsI4LUk66F8/kSqqqqqrmqkAEenQgAAAAAAAAAsXRxjpKJkdovUirTJ2sFQ7X2P7Lvs8i7ujZXQM/DcSnw6dTQPXyrka3M8Z7eiejg1nTjXNexr2ORzXJmiouaKnKSUfgnG9dYFbS1COq7fn8Wq9tHzsX1bOguKyXa33mibV26obNGvdImpzF5HJuUmDBsftsUo8h5V8tL2+7evpnMXVlJbvXrW89ykEqQbwxEAAVLkQACpcgQSQC5AgkgF6BBJ8K2qpqKlfU1czIYY0zc965IgqqVKdVTySLks3qPsqoiKqqiIm1eQqHSXjD30ldabbJ/sWO+Fkavxzk5Psp5/IfPHmOZ7xw7fbFfBQbHO2Pm6eRvN5eQ0kjDSfSlXKdpaPyeWrfzLm3vl6Nu6s7LgeXJtOhMJcVbT4FD1EMmYzCXFW0+BQ9RDJkj2Xq0fVXcauvzmCCSDKRRAqHTTxppvAmdd5bxUOmnjTTeBM67zk9NfZb6yM6x9KaOACHDdA2zRpiFtlvCwVL+DR1eTHqq6mO+S7o3L08xqYMuxvJLK4pnieul/S95bXQq6XSzpRApWmjnGrI44rPeJeC1va09Q5dSJua5fQpZWaKmaLmhOmFYrBicCmhfSuVPc/rWaWSKqN5MAA2ZaQAAVQIJICLkAAVLkarpU4m1P7yPrIUwXPpU4m1P7yPrIUwRBp37Sp6i72bG28wGQw9dJrNeKe4Q61jd2zc+7au1PIY8HHwy1wyUyUPJp5rpR7tZ6joe3VlPcKGGtpZEfDK1HNX1dO49BTOA8VSWGpWnqeFJb5XZvamtY1+cnrQuCkqYKumZU0szJoZEza9q5oqE5YBjsOLQKpPKtecvFcz/wYMkboZ9QAb8tRChAoQFyCkEqQCqBBJBUuR8Lh+oVH7p3oOezoS4fqFR+6d6DnsjH7Q/Pt+irwPeIAAjc9Qb9gTGiUzI7ZeJFWFMmw1C6+AnzXc3Pu6Nmgg2OF4pcYZOpoHr5VyNbmUazOiGOa9iPY5HNcmaKi5oqcoKbwni6vsatgdnU0WeuFy6287V3dGz0lp2O9W69U3ZqGdHqndxu1PZ0p69hM2CaSWmK0pUvgyctL8N6+mi3LIyKAIDoSqICgKC4IQShBcXIAAFyIAALkQACqLkADz3CtpKCmdUVlRHBE35Tl8ycq8xbXXTHS6q3klysqfc0bHOMW0yPttolR0/cyztXVHzN5+fd07MNi3G1TcEfSWzh01Kupz9j5E9Sf5zGnEY6SaaKtO2sH01/2/Ps3nnVJyIlyq5Vc5VVV1qq7yACNDyAAANk0a8bqbvJOqpbpUWjXjdTd5J1VLdJl+z/2ZV133UmXB5pAAO4MhEHyq/1WXvHeg+p8qv8AVZe8d6C2TzGVKFAB8yGrAAAAAAAAAAAAAAAN70SfHXHvY/S4380DRJ8dce9j9Ljfyd9CvYsP839TNzaeiRAAOrMtEGCx/wAUa7+D8xpnTBY/4o138H5jTV437NuOpX/Syyb0dXQypAAfOJzwAAAAAAAAAAAALK0X8XpvCndVpWpZWi/i9N4U7qtO00C9rrq1Gwwz0/uNpABOJ0YIJIKlyAABUo0AHyycSAAAfWlqJ6WpjqaaV8M0Tkcx7FyVqpsVFL80ZY6gxJTNoa5zIrrE3tm7EnRPlN5+VPGmrZz8fWlqJ6WpjqaaV8M0bkcx7FyVqpsVFNvhGLy4bLwqddL2rf8A5NPjGDw4nDwatVS2Pd/g6zBV2F9LdvfQMixBDNFVMTJZoWcJknPltavNs6Nhise6Uvd9G+3YdZPTskTgy1UnavVORiJs6dvRtJFk0lw+iDjlXnzcvRl9IjiPRnEap+JdGXPydOf0z36V9IXYey2Gwz/C62VNUxe45WMXl5V3bE17KeAIzxLEpsQmcsr6FyJEnYZhkOHQqKJdL5WwADXmxAAAAAAAAAAAAAAAAAAMvhTENww3dG11C/UuqWJy9rK3kX1LuOhcLX+gxFamV9BJmmySNe6idvav+azmMy+FMQXDDl0bXUD9uqWJ3cSt5F9S7jpMAx+vDq+Lk1xvk3c68UaDG8Eov6eHRqkXx5n4M6aPjW1VPQ0ktXVzMhgibwnvcuSNQ0al0r4bkpEknirYZsu2iSNHa+Zc8l8eRXWkDG1ZiidsMbXUtujXNkPCzV6/Odyrzbjt7/Seyt4OHFUq6nsS8d3ecjZaPXc8vAlpdNK2t+G8/ekbGtRiarWmplfDa4nfBx7FkX57vUm408Ai27u5buVzTPOpkjW1tHbRqKJZJAAGMe4AAAAAAAAAAAAAAAAAAAAAAAANn0WcfrX37/y3GsGz6LOP1r79/wCW4z8K9eh69PejFvvVpOq+46CUBQToRkgACpVEHLD+7XpOpzlh/dr0kfaefuP5v/J1ejP733eJB7bNdbhZ6xtXbqqSnlTarV1OTkVNipzKeIEf0SVR1Kuh5NcqOpqpVS4NSzRcGF9KVFUo2C+w+5JdnZ4kV0a9KbW+fxG/0VZSV0CVFHUw1ES7HxPRyeY5gPRQV1bQTdmoauemk+dE9WqvkOyw7TS5hSouaeGt+x/J/DpNDdYBFI+FE+C921HTxBR9r0mYlpERtQ+nrmJq+Gjyd5W5efM2Oi0t06oiVtmlYu9YZkdn4lRPSdVb6XYZMvKqdL50/DNGnkwS7oepZ9D+eRZqEGix6U8OO7qnuLOmJvqcfZuk3C6pmslWnMsH/psacew17Jqe08P0ddL92zdApotRpSw5H8XDcJl+zE1E87kMZWaWoERUpLLK9dyyzo3LxIi+k8pdJMLj2zL3ZvuR6UYXd1bKH3Fmoea4VtHb6daitqYqeJNr5Ho1ClrrpJxLWZtgmhoWLugj15dLs18mRqldWVddMs1bVTVMi/Llerl85orzTi3oTVvQ6nvepeL7jYwYDJVrlqS6NZamJNKNJBwobHTLUv2dnmRWsTobtXx5FaXy83K9VXum5Vb53p3KLqaxORETUhjwcPiON3mIv/Wr8nctS7OX35m+trGC28xa9/KAAakzAAAAAAAAAAAAAAAAeu1XKutVW2qt9VJTzJ8pi7U5FTYqcynkBdRXVHUqqHk1yoo0msmWjhzSex3BgvtLwF2e6IEzTxt9nkLBtdxoLnTpUW+riqY+Vjs8uZU2ovMpzafWlqKilmSamnlglTY+N6tcnjQ7LDdNbu3SouFxi37H28vZ7zVz4VHXro1P4HS4KPtekLEtFk2SpjrGJ8moZmvlTJfKpstHpWjXJKyzvbyuimz8yonpOuttMcMmXl1Oh86+WZrq8Mno2LMsoGlQ6TMOPaivZXRLvR0SL6FU+v8AqRhn9rVfgqbRY/hjWfH09p5fdJ1+wzcCDTJtJeG2Jm1K2TmbCnrVDG1elSjai+5LTUSLu7LIjPRmeUukmFxLNzL3ZvuzL6bKd/slinyqJoaeJ008scUbdbnvcjWp0qpUFy0l3+pRW0rKajbuVjOG7yuzTzGqXK53C5Sdkr62epcmzsj1VE6E2J4jRXmnVpGsreh1vn1L5/AzI8MkfnvItbEmke1ULXQ2tq19QmrhJ2sTV6dq+LylZX+/3W+T9kuFU57UXNkTdTGdCevaYsHDYppBe4lqlqyp/KtS/wA+82cFpHD5q17wADSGSX5gSsp6zCdudTyI/sVOyF6IutrmtRFRfIZs5sgnmgcroJpIlXUqscqeg+3vhX/Tqn8V3tJEtNO1FDRHXDm0ktT3e41deHZ1Nqo6NIOc/fCv+nVP4rvaPfC4fTqr8V3tMj8QI/4D/wCX+Cn6Nf5jowpnS5W09ZitG08iSe56dsMiouaI5HOVU8XCQ1h1fXOarXVlQ5F1KiyuyXznmNJj2ln6Utvu9EfBWebeeez3IyLez4qrhN5gAHHGaAAADZcMYzu9jRsCPSqpE/6ZV7lPsrtT0cxrQMm0vJ7ORSwVOmrm+tZbVRTWsqkXXY8dWG5IjZKj3DNvZUZNTxO2eg2WKSOaNJIpGSMXY5q5ovjObz7U1VU0zuFTVE0LuWN6tXzHb2en09CVNzGqudPL4a13GJXZUvzWdGAoenxXiODLgXiqXL57uH1sz2Mx5ilu24td0wR//JuaNPbBryo617k/FHl9zr3ouwgpf9P8T/TIvwGewfp/if6ZF+Az2Hr+veG/lr7F/cV+6Vl0Apf9PsT/AEyL8BnsH6fYn+mxfgM9g/XzDfy19i/uK/dazfNKz2twdOjlRFdLGjedeFn6EUpoyl9v92vas98atZWx9yxGo1qLy5Jv5zFnAaSYtHit5x0SapSS17eX5mXDQ6KcmAAaA9QZSwX652OZZKCoVrVXN8TtbH9KetNZiwesE8kFakiqdNS5UUaT2ls2HSHa6xGxXJjqGZdSu7qNfHtTxp4zbqOrpKyPslJUwzs+dG9HJ5jng/cUkkT0fE9zHJsVq5KdtY6eXcNKpuKFXz7H4r4I8XAuQ6KUIUPTYjv1OiJFd6xETYjpVcieJT3R44xOxMvfLhJ9qGNf7TfR6f2LXlx1Loyfii3iWXUpBTf6eYm+mR/gM9g/TzEv0yP8BnsPb9fcN/LX2L+4cTUXIQU5+nmJfpkf4DPYR+nmJfpkf4DPYV/X3Dfy19i/uK8Uy3Lm5rLbVPeqNa2F6qq7kyU58M7dcWX65UbqSqrfgX921jGt4XMqomeXMYI4rSrHoMXkjcNLSpT28+W5vcetFPBAAOULwAAAfSmnnppmz080kMrVza9jlRU8aHzBWmp0vNPWDebBpDrKdGxXaD3VGmrsseTZE6U2L5jebRiOzXVGpSV0fZF/6nrwX+RdviKNB1+G6a4haJUS/wCpTz7e355lMjocKUbbsQ3u3ojaW5TtamxjncNqeJ2aGwUOka6xIjaukpqlE3pmxy+lPMdjaae4fLkpqaqH0Zr4a/gVLSQg0Wm0k0TsvdFsqI+Xsb0f6cj3M0g2B21KtnfRJ6lN3FpPhMizU69+a78iptgNV/T7D37So/BUh2P8PomaPqncyRf+nr+sOF/7intRdmbUDSp9I1pb8TR1si/aRrU9KmMrdJFS7NKO2Qx8iyyK/wAyZGJNpdhEK1zZ9Cb8MivCRY55bjcaC3R9krquGnbu4bslXoTaviKlr8Y4hrGq1a5YGLuhajPPt85gpZJJZFkle6R67XOXNV8Zzt79oUNKytYm3vq1LsWefahwywr9pDjbwobPT8NdnZ5kyTxN2+XLoNFudxrrnUdnrqmSd+7hLqToTYniPIDgsTx2+xN//wBFerctS7Pnmyx1NgAGoKAAAAAAGewDVQ0mKaSWoekbHcJnCXYiq1UTzlxnPx92VdWxiMZVTtamxEkVEQ7LRzSz9D29UFUXCTee3LkS3Pce0cvAWWRfIKH93Vv0yo/EX2j3dW/TKj8RfadF+I0X+3f/AC/wen3hbi9zx3mrgobXUVNQ9GRsjXbvXLUic6lKe7q36ZUfiL7T5zTzTKizTSSZbOG5Vy8p5T/aKqo6qY4Mm1qzq/wHc6tSPmACMDFAAAAAAAAAAAAAAAN10UVMMdfWUz3o2SZjVYir3XBVc085YpQzXK1yOaqoqa0VF2H3921n0uo/EU73AdNVhdnTa1xcLg55NPLa89z3mbDd8XRwWi8QUd7trPpdR+Io921n0uo/EU3P4kRf7d/8v8Ht+kF+UvA1zSNUww4Ynge9Eknc1sbc9a5ORV8yFZe7az6XUfiKfKWWWV3ClkfIuzNzlVTBxLT+m7tJIKIcnWms288s9T5C2S/4VDpVO0/AAI3NcAAAAAAAAAAAACxNF1TCtqqKThp2Zs6yK3PXwVa1M/Kildn6je+N6Pje5jk2K1clNzgOLvCLym5VPCyzTWzUzItp+Ik4eWZeIKT92Vn0uf8AEUe7Kz6XP+Ip3/4kxf7d/wDL/Bs/0uvy/EuwgpT3ZWfS5/xFHuys+lz/AIij8Sov9u/+X+Cv6Yp/J8S2bxe7fapI46uXJ70VUamtUTlUFQyPfI5XyPc9y7Vcuag1Fx9ol/VI3DRSqeRPW+3V3HhXi0rfkpZH5ABHxqgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbPos4/Wvv3/luNYNn0WcfrX37/y3GfhXr0PXp70Yt96tJ1X3HQSgKCdCMkAAVKog5Yf3a9J1OcsP7tekj7Tz9x/N/wCTq9Gf3vu8SAAR4dWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADZ9FnH619+/8ALcawbPos4/Wvv3/luM/CvXoevT3oxb71aTqvuOglAUE6EZIAAqVRByw/u16Tqc5Yf3a9JH2nn7j+b/ydXoz+993iQACPDqwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAbPos4/Wvv3/luNYNn0WcfrX37/wAtxn4V69D16e9GLferSdV9x0EoCgnQjJAAFSqIOWH92vSdTnLD+7XpI+08/cfzf+Tq9Gf3vu8SAAR4dWAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADZ9FnH619+/wDLcawbFo2qIaXHFrmnejGdlVvCXYiuarU86oZ2GNU3sLf5qe9GNepu2kS/K+46HUBQTqRigACpVEHLD+7XpOoqyohpKWWqqHpHFExXvcuxERM1OXVXNVXlI908azgXL5X/AJOs0ZT/ANV9HiQACPTqgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADpvD/APwVD+4Z6EPcAT9b+ip6ERXL59XSAgB7lqNJ00cS5P3zPSUYARPpp7RXVXidzo96p734AAHJG9AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/2Q==" style="height:26px;width:auto;display:block;" alt="Pattern">
+</div>
+
+<div id="ct">01 / 13</div>
+<div id="dots"></div>
+<div id="ctrl">
+  <button class="btn btn-play" id="pb">▶</button>
+  <button class="btn" id="prev">‹</button>
+  <button class="btn" id="next">›</button>
+  <button class="btn" id="speakBtn" onclick="toggleSpeech()" title="Narration on" style="font-size:18px;background:rgba(29,142,255,.18);border-color:var(--blue);">🔊</button>
+</div>
+
+<!-- Voice selector panel -->
+<div id="voicePanel" style="position:fixed;bottom:52px;left:36px;z-index:100;opacity:0;transition:opacity .3s;pointer-events:none;">
+  <div style="background:rgba(7,10,18,.95);border:1px solid rgba(29,142,255,.2);border-radius:8px;padding:12px 14px;backdrop-filter:blur(12px);">
+    <div style="font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.2em;color:var(--grey);text-transform:uppercase;margin-bottom:8px;">Voice</div>
+    <select id="voiceSel" style="background:rgba(0,0,0,.6);border:1px solid rgba(29,142,255,.2);color:var(--white);font-size:14px;padding:5px 8px;border-radius:5px;width:180px;font-family:'Outfit',sans-serif;cursor:pointer;"></select>
+    <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.25);">Turn on 🔊 then advance slides</div>
+  </div>
+</div>
+<div id="nar"><div class="nar-lbl">🎙 narration</div><div class="nar-txt" id="nt"></div></div>
+
+<!-- PLAY OVERLAY -->
+<div id="playOverlay" style="position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,5,8,0.93);backdrop-filter:blur(6px);cursor:pointer;" onclick="startFromOverlay()">
+  <div style="text-align:center;user-select:none;">
+    <!-- PATTERN OS wordmark -->
+    <div style="font-family:'Outfit',sans-serif;font-size:clamp(28px,4vw,52px);font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#1D8EFF,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:8px;">PATTERN OS</div>
+    <div style="font-family:'Inter',sans-serif;font-size:14px;color:rgba(255,255,255,.32);letter-spacing:.06em;margin-bottom:48px;">Innovation Cup Submission &nbsp;&middot;&nbsp; April 2026</div>
+    <!-- Giant play button -->
+    <div style="width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#1D8EFF,#7B2FFF);display:flex;align-items:center;justify-content:center;margin:0 auto 28px;box-shadow:0 0 60px rgba(29,142,255,.4),0 0 120px rgba(123,47,255,.2);transition:transform .15s,box-shadow .15s;" id="bigPlayBtn">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 9.5L27 18L13 26.5V9.5Z" fill="white"/></svg>
+    </div>
+    <div style="font-family:'Inter',sans-serif;font-size:13px;color:rgba(255,255,255,.4);letter-spacing:.1em;text-transform:uppercase;">Click anywhere to begin with narration</div>
+  </div>
+</div>
+
+<!-- ══════════════ 10 SCENES ══════════════ -->
+
+<!-- S1: HOOK -->
+<div class="scene" id="s0">
+<div class="si" style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:70vh;text-align:center;">
+
+  <!-- Submission meta -->
+  <div style="font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.28);text-transform:uppercase;margin-bottom:32px;">Innovation Cup Submission</div>
+
+  <!-- Pattern OS wordmark -->
+  <div style="font-size:clamp(52px,8vw,96px);font-weight:900;letter-spacing:-.03em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">PATTERN OS</div>
+
+  <!-- Tagline -->
+  <div style="font-size:clamp(14px,2vw,20px);font-weight:400;color:rgba(255,255,255,.38);margin-top:16px;letter-spacing:.01em;">The marketplace operating system for every brand.</div>
+
+  <!-- Divider -->
+  <div style="width:48px;height:1px;background:var(--grad);margin:32px auto;opacity:.5;"></div>
+
+  <!-- Team info -->
+  <div style="display:flex;flex-direction:column;gap:10px;align-items:center;">
+    <div style="font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.04em;">
+      <span style="color:rgba(255,255,255,.25);margin-right:8px;">Team</span>
+      <span style="font-weight:600;color:rgba(255,255,255,.7);">Christina Bats</span>
+    </div>
+    <div style="font-size:14px;color:rgba(255,255,255,.45);letter-spacing:.04em;">
+      <span style="color:rgba(255,255,255,.25);margin-right:8px;">Exec Sponsor</span>
+      <span style="font-weight:600;color:rgba(255,255,255,.7);">TBD</span>
+    </div>
+    <div style="font-size:14px;color:rgba(255,255,255,.28);letter-spacing:.08em;margin-top:4px;text-transform:uppercase;font-size:12px;">April 2026</div>
+  </div>
+
+</div></div>
+
+<!-- S2A: THE MODEL -->
+<div class="scene" id="s1">
+<div class="si">
+  <div class="tag">Our core model</div>
+  <div class="h1">3P Accelerator.<br><span class="b">Exceptional.</span></div>
+
+  <div style="max-width:780px;margin:28px auto 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;opacity:0;transform:translateY(16px);transition:all .7s .12s cubic-bezier(.2,0,0,1);" class="rev-bar-wrap">
+
+    <!-- How it works -->
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:6px;padding:22px 20px;text-align:left;">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;margin-bottom:10px;">How it works</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--white);">
+          <span style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">1</span>We buy the inventory
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--white);">
+          <span style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">2</span>We own execution
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--white);">
+          <span style="width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;">3</span>We share the upside
+        </div>
+      </div>
+    </div>
+
+    <!-- Results -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 20px;text-align:left;">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;margin-bottom:10px;">2025 Results</div>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <div style="font-size:26px;font-weight:900;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">$2.5B</div>
+          <div style="font-size:13px;color:var(--grey);margin-top:1px;">revenue &middot; +39% YoY</div>
+        </div>
+        <div style="display:flex;gap:14px;">
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--white);">124%</div>
+            <div style="font-size:12px;color:var(--grey);">NRR</div>
+          </div>
+          <div>
+            <div style="font-size:20px;font-weight:800;color:var(--white);">200+</div>
+            <div style="font-size:12px;color:var(--grey);">partners</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Where it works -->
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px 20px;text-align:left;">
+      <div style="font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;margin-bottom:10px;">Where it works</div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0;"></span><span style="font-size:15px;font-weight:600;color:var(--white);">Shelf-stable</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0;"></span><span style="font-size:15px;font-weight:600;color:var(--white);">Lightweight</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0;"></span><span style="font-size:15px;font-weight:600;color:var(--white);">High-margin</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0;"></span><span style="font-size:15px;font-weight:600;color:var(--white);">Low-return</span></div>
+        <div style="display:flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);flex-shrink:0;"></span><span style="font-size:15px;font-weight:600;color:var(--white);">US VMS</span></div>
+      </div>
+    </div>
+
+  </div>
+</div></div>
+
+<!-- S2B: WHERE WE BREAK -->
+<div class="scene" id="s1b">
+<div class="si" style="max-width:860px;">
+  <div class="tag">The ceiling</div>
+  <div class="h1"><span class="d">Great model.</span><br><span class="b">Hard limits.</span></div>
+
+  <!-- Row 1: Three MECE structural limits -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:22px;max-width:820px;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(14px);transition:all .7s .1s cubic-bezier(.2,0,0,1);" class="rev-bar-wrap">
+
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 18px;text-align:left;">
+      <div style="font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:8px;">Margins collapse<br>outside high-margin products</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.38);line-height:1.6;">Most churn is a margin problem, not a performance problem.</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 18px;text-align:left;">
+      <div style="font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:8px;">Physical model has a hard time<br>flexing for seasonal or heavy goods</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.38);line-height:1.6;">Entire categories ruled out by weight, seasonality, or return complexity.</div>
+    </div>
+
+    <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:20px 18px;text-align:left;">
+      <div style="font-size:15px;font-weight:700;color:var(--white);letter-spacing:-.01em;margin-bottom:8px;">All-or-nothing  - <br>one way to access our intelligence</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.38);line-height:1.6;">No path in for brands that want our intelligence without full handover.</div>
+    </div>
+
+  </div>
+
+  <!-- Connector -->
+  <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 8px;opacity:0;transition:opacity .6s .5s;" class="rev-bar-wrap">
+    <div style="height:1px;width:80px;background:linear-gradient(to right,transparent,rgba(255,255,255,.12));"></div>
+    <div style="font-size:11px;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.2);text-transform:uppercase;">The result</div>
+    <div style="height:1px;width:80px;background:linear-gradient(to left,transparent,rgba(255,255,255,.12));"></div>
+  </div>
+
+  <!-- Row 2: Three data-backed consequences -->
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;max-width:820px;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(14px);transition:all .7s .55s cubic-bezier(.2,0,0,1);" class="rev-bar-wrap">
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:900;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px;">~40%</div>
+      <div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px;">churn by Year 2</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);">Pattern attrition diagnostic 2026</div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:900;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px;">50,000+</div>
+      <div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px;">brands we can't reach</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);">Addressable market &middot; Pattern categories</div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center;">
+      <div style="font-size:32px;font-weight:900;letter-spacing:-.02em;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:4px;">66T</div>
+      <div style="font-size:13px;font-weight:600;color:var(--white);margin-bottom:3px;">data points. One revenue model.</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.3);">Pattern Intelligence &middot; PTRN 10-K FY2025</div>
+    </div>
+
+  </div>
+</div></div>
+
+<!-- S_INTRO: PATTERN OS INTRO -->
+<div class="scene" id="s_intro">
+<div class="si" style="max-width:960px;">
+  <div class="tag" style="margin-bottom:20px;">The solution</div>
+
+    <svg viewBox="0 0 860 375" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+      <defs>
+        <linearGradient id="lg1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D8EFF"/><stop offset="100%" stop-color="#7B2FFF"/>
+        </linearGradient>
+        <linearGradient id="lg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#1D8EFF" stop-opacity="0"/><stop offset="50%" stop-color="#1D8EFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#7B2FFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lg3" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#7B2FFF" stop-opacity="0"/><stop offset="50%" stop-color="#7B2FFF" stop-opacity="0.45"/><stop offset="100%" stop-color="#1D8EFF" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="lg4" x1="100%" y1="0%" x2="0%" y2="0%">
+          <stop offset="0%" stop-color="#7B2FFF" stop-opacity="0"/><stop offset="50%" stop-color="#7B2FFF" stop-opacity="0.35"/><stop offset="100%" stop-color="#7B2FFF" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="rg1" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#1D8EFF" stop-opacity="0.14"/><stop offset="100%" stop-color="#1D8EFF" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="rg2" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#7B2FFF" stop-opacity="0.1"/><stop offset="100%" stop-color="#7B2FFF" stop-opacity="0"/>
+        </radialGradient>
+        <filter id="iglow">
+          <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+          <feMerge><feMergeNode in="coloredBlur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+
+      <!-- Ambient glow -->
+      <ellipse cx="430" cy="175" rx="240" ry="130" fill="url(#rg1)" opacity="0.55"/>
+      <ellipse cx="700" cy="110" rx="160" ry="90" fill="url(#rg2)" opacity="0.4"/>
+      <ellipse cx="160" cy="130" rx="120" ry="80" fill="url(#rg1)" opacity="0.2"/>
+      <ellipse cx="160" cy="250" rx="100" ry="60" fill="url(#rg2)" opacity="0.2"/>
+
+      <!-- Divider between upper/lower left clusters -->
+      <line x1="20" y1="192" x2="270" y2="192" stroke="rgba(255,255,255,0.05)" stroke-width="0.8" stroke-dasharray="4,6"/>
+
+      <!-- UPPER CLUSTER LABEL -->
+      <text x="22" y="30" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(29,142,255,0.6)" letter-spacing="0.14em">CROSS-MARKETPLACE DATA</text>
+      <text x="22" y="41" font-family="Inter,sans-serif" font-size="7" fill="rgba(255,255,255,0.22)" letter-spacing="0.08em">Pattern never captured before</text>
+
+      <!-- LOWER CLUSTER LABEL -->
+      <text x="22" y="206" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(123,47,255,0.65)" letter-spacing="0.14em">BRAND'S OWN DATA</text>
+      <text x="22" y="217" font-family="Inter,sans-serif" font-size="7" fill="rgba(255,255,255,0.22)" letter-spacing="0.08em">Shared to use OS  -  Pattern retains signal</text>
+
+      <!-- UPPER INPUT NODES -->
+      <circle cx="80" cy="60" r="5" fill="rgba(29,142,255,0.12)" stroke="rgba(29,142,255,0.45)" stroke-width="1"/>
+      <text x="92" y="57" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.55)" letter-spacing="0.06em">AMAZON</text>
+      <text x="92" y="67" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.22)" letter-spacing="0.04em">Apparel · Electronics · Beauty</text>
+
+      <circle cx="65" cy="115" r="4.5" fill="rgba(29,142,255,0.1)" stroke="rgba(29,142,255,0.38)" stroke-width="1"/>
+      <text x="77" y="112" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.5)" letter-spacing="0.06em">WALMART</text>
+      <text x="77" y="122" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.22)" letter-spacing="0.04em">+96% YoY  -  Pattern now active</text>
+
+      <circle cx="75" cy="165" r="4.5" fill="rgba(29,142,255,0.1)" stroke="rgba(29,142,255,0.35)" stroke-width="1"/>
+      <text x="87" y="162" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.5)" letter-spacing="0.06em">TIKTOK SHOP</text>
+      <text x="87" y="172" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.22)" letter-spacing="0.04em">Social signals · influencer data</text>
+
+      <!-- LOWER INPUT NODES -->
+      <circle cx="68" cy="228" r="4.5" fill="rgba(123,47,255,0.1)" stroke="rgba(123,47,255,0.4)" stroke-width="1"/>
+      <text x="80" y="225" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.5)" letter-spacing="0.06em">FULL P&amp;L</text>
+      <text x="80" y="235" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.22)" letter-spacing="0.04em">COGS · landed cost · true margin</text>
+
+      <circle cx="60" cy="278" r="4.5" fill="rgba(123,47,255,0.1)" stroke="rgba(123,47,255,0.38)" stroke-width="1"/>
+      <text x="72" y="275" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.5)" letter-spacing="0.06em">DTC + WHOLESALE</text>
+      <text x="72" y="285" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.22)" letter-spacing="0.04em">Demand signals · retail POs</text>
+
+      <circle cx="78" cy="325" r="4" fill="rgba(123,47,255,0.08)" stroke="rgba(123,47,255,0.32)" stroke-width="1"/>
+      <text x="90" y="322" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,0.45)" letter-spacing="0.06em">CUSTOMER DATA</text>
+      <text x="90" y="332" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.2)" letter-spacing="0.04em">LTV · repeat rate · email lists</text>
+
+      <!-- CONNECTING LINES: inputs → Pattern OS core -->
+      <line x1="85" y1="60" x2="374" y2="162" stroke="url(#lg2)" stroke-width="1" opacity="0.55"/>
+      <line x1="70" y1="115" x2="374" y2="167" stroke="url(#lg2)" stroke-width="1" opacity="0.5"/>
+      <line x1="80" y1="165" x2="374" y2="172" stroke="url(#lg2)" stroke-width="1" opacity="0.45"/>
+      <line x1="73" y1="228" x2="374" y2="178" stroke="url(#lg3)" stroke-width="1" opacity="0.5"/>
+      <line x1="65" y1="278" x2="374" y2="183" stroke="url(#lg3)" stroke-width="1" opacity="0.45"/>
+      <line x1="82" y1="325" x2="374" y2="188" stroke="url(#lg3)" stroke-width="0.8" opacity="0.35"/>
+
+      <!-- ANIMATED PULSES inbound -->
+      <circle r="3" fill="#1D8EFF" opacity="0.9" filter="url(#iglow)"><animateMotion dur="2.8s" repeatCount="indefinite" path="M85,60 L374,162"/><animate attributeName="opacity" values="0;0.9;0" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#1D8EFF" opacity="0.85" filter="url(#iglow)"><animateMotion dur="3.3s" repeatCount="indefinite" begin="0.9s" path="M70,115 L374,167"/><animate attributeName="opacity" values="0;0.85;0" dur="3.3s" begin="0.9s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#1D8EFF" opacity="0.8" filter="url(#iglow)"><animateMotion dur="3s" repeatCount="indefinite" begin="1.8s" path="M80,165 L374,172"/><animate attributeName="opacity" values="0;0.8;0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#7B2FFF" opacity="0.9" filter="url(#iglow)"><animateMotion dur="3.1s" repeatCount="indefinite" begin="0.4s" path="M73,228 L374,178"/><animate attributeName="opacity" values="0;0.9;0" dur="3.1s" begin="0.4s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#7B2FFF" opacity="0.8" filter="url(#iglow)"><animateMotion dur="3.5s" repeatCount="indefinite" begin="1.3s" path="M65,278 L374,183"/><animate attributeName="opacity" values="0;0.8;0" dur="3.5s" begin="1.3s" repeatCount="indefinite"/></circle>
+      <circle r="2" fill="#7B2FFF" opacity="0.7" filter="url(#iglow)"><animateMotion dur="3.8s" repeatCount="indefinite" begin="2.2s" path="M82,325 L374,188"/><animate attributeName="opacity" values="0;0.7;0" dur="3.8s" begin="2.2s" repeatCount="indefinite"/></circle>
+
+      <!-- OUTBOUND LINES: core → outputs -->
+      <line x1="486" y1="162" x2="720" y2="80" stroke="url(#lg2)" stroke-width="1" opacity="0.5"/>
+      <line x1="486" y1="170" x2="725" y2="175" stroke="url(#lg2)" stroke-width="1" opacity="0.5"/>
+      <line x1="486" y1="178" x2="718" y2="265" stroke="url(#lg2)" stroke-width="1" opacity="0.45"/>
+
+      <!-- Outbound pulses -->
+      <circle r="2.5" fill="#7B2FFF" opacity="0.8" filter="url(#iglow)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="0.3s" path="M486,162 L720,80"/><animate attributeName="opacity" values="0;0.8;0" dur="2.6s" begin="0.3s" repeatCount="indefinite"/></circle>
+      <circle r="3" fill="#1D8EFF" opacity="0.9" filter="url(#iglow)"><animateMotion dur="3s" repeatCount="indefinite" begin="1.1s" path="M486,170 L725,175"/><animate attributeName="opacity" values="0;0.9;0" dur="3s" begin="1.1s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#7B2FFF" opacity="0.8" filter="url(#iglow)"><animateMotion dur="2.9s" repeatCount="indefinite" begin="2s" path="M486,178 L718,265"/><animate attributeName="opacity" values="0;0.8;0" dur="2.9s" begin="2s" repeatCount="indefinite"/></circle>
+
+      <!-- Pi FEEDBACK NODE -->
+      <circle cx="430" cy="315" r="22" fill="rgba(6,6,14,0.97)" stroke="rgba(123,47,255,0.5)" stroke-width="1.5"/>
+      <circle cx="430" cy="315" r="22" fill="none" stroke="rgba(123,47,255,0.22)" stroke-width="5" filter="url(#iglow)"/>
+      <circle cx="430" cy="315" r="22" fill="none" stroke="rgba(123,47,255,0.35)" stroke-width="1.5"><animate attributeName="r" values="22;27;22" dur="3.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.35;0.05;0.35" dur="3.5s" repeatCount="indefinite"/></circle>
+      <text x="430" y="311" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0.12em">Pi</text>
+      <text x="430" y="324" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.38)" text-anchor="middle" letter-spacing="0.1em">PATTERN'S ENGINE</text>
+      <text x="430" y="350" font-family="Inter,sans-serif" font-size="7" font-weight="500" fill="rgba(255,255,255,0.25)" text-anchor="middle" letter-spacing="0.1em">PATTERN OS EXTENDS PI TO EVERY BRAND</text>
+
+      <!-- OS → Pi lines -->
+      <line x1="410" y1="235" x2="415" y2="293" stroke="rgba(123,47,255,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+      <line x1="450" y1="235" x2="445" y2="293" stroke="rgba(29,142,255,0.3)" stroke-width="1" stroke-dasharray="4,4"/>
+      <path d="M410,293 Q380,265 405,235" fill="none" stroke="rgba(123,47,255,0.45)" stroke-width="1.2" stroke-dasharray="3,3"/>
+      <path d="M450,293 Q480,265 455,235" fill="none" stroke="rgba(29,142,255,0.45)" stroke-width="1.2" stroke-dasharray="3,3"/>
+
+      <!-- Feedback pulses -->
+      <circle r="2.5" fill="#7B2FFF" filter="url(#iglow)"><animateMotion dur="2.2s" repeatCount="indefinite" begin="0s" path="M410,235 L415,293"/><animate attributeName="opacity" values="0;0.85;0" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle r="2" fill="#1D8EFF" filter="url(#iglow)"><animateMotion dur="2.5s" repeatCount="indefinite" begin="1.1s" path="M450,235 L445,293"/><animate attributeName="opacity" values="0;0.75;0" dur="2.5s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#7B2FFF" filter="url(#iglow)"><animateMotion dur="2.8s" repeatCount="indefinite" begin="0.6s" path="M410,293 Q380,265 405,235"/><animate attributeName="opacity" values="0;1;0" dur="2.8s" repeatCount="indefinite"/></circle>
+      <circle r="2.5" fill="#1D8EFF" filter="url(#iglow)"><animateMotion dur="3s" repeatCount="indefinite" begin="1.8s" path="M450,293 Q480,265 455,235"/><animate attributeName="opacity" values="0;1;0" dur="3s" begin="1.8s" repeatCount="indefinite"/></circle>
+
+      <!-- RIGHT OUTPUT NODES -->
+      <circle cx="720" cy="80" r="5" fill="rgba(29,142,255,0.1)" stroke="rgba(29,142,255,0.38)" stroke-width="1"/>
+      <circle cx="725" cy="175" r="6" fill="rgba(123,47,255,0.1)" stroke="rgba(123,47,255,0.38)" stroke-width="1"/>
+      <circle cx="718" cy="265" r="5" fill="rgba(29,142,255,0.1)" stroke="rgba(29,142,255,0.38)" stroke-width="1"/>
+
+      <!-- RIGHT OUTPUT LABELS -->
+      <text x="734" y="74" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">AUTOMATED</text>
+      <text x="734" y="85" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">INSIGHTS</text>
+      <text x="734" y="96" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.25)" letter-spacing="0.06em">Recommendations · alerts · gaps</text>
+
+      <text x="739" y="169" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">AUTOMATED</text>
+      <text x="739" y="180" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">EXECUTION</text>
+      <text x="739" y="191" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.25)" letter-spacing="0.06em">Pattern OS acts · bids · content · pricing</text>
+
+      <text x="731" y="259" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">COMPETITIVE</text>
+      <text x="731" y="270" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.65)" letter-spacing="0.09em">INTELLIGENCE</text>
+      <text x="731" y="281" font-family="Inter,sans-serif" font-size="6.5" fill="rgba(255,255,255,0.25)" letter-spacing="0.06em">Cross-brand benchmarks</text>
+
+      <!-- Pattern OS CORE RING -->
+      <circle cx="430" cy="175" r="78" fill="none" stroke="url(#lg1)" stroke-width="0.5" opacity="0.12"/>
+      <circle cx="430" cy="175" r="78" fill="none" stroke="url(#lg1)" stroke-width="1" opacity="0.1"><animate attributeName="r" values="78;86;78" dur="4.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.1;0.02;0.1" dur="4.5s" repeatCount="indefinite"/></circle>
+      <circle cx="430" cy="175" r="58" fill="rgba(6,6,14,0.95)" stroke="url(#lg1)" stroke-width="1.5" opacity="0.8"/>
+      <circle cx="430" cy="175" r="58" fill="none" stroke="url(#lg1)" stroke-width="2.5" filter="url(#iglow)" opacity="0.5"/>
+      <text x="430" y="163" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="white" text-anchor="middle" letter-spacing="0.15em" opacity="0.95">PATTERN</text>
+      <text x="430" y="181" font-family="Outfit,sans-serif" font-size="14" font-weight="700" fill="url(#lg1)" text-anchor="middle" letter-spacing="0.15em">OS</text>
+      <text x="430" y="197" font-family="Inter,sans-serif" font-size="7" fill="rgba(255,255,255,0.3)" text-anchor="middle" letter-spacing="0.13em">66T DATA POINTS</text>
+
+      <!-- Connector bars -->
+      <line x1="250" y1="175" x2="370" y2="175" stroke="url(#lg2)" stroke-width="1" opacity="0.22"/>
+      <line x1="490" y1="175" x2="715" y2="175" stroke="url(#lg2)" stroke-width="1" opacity="0.22"/>
+    </svg>
+
+    <!-- Headline below visual -->
+    <div style="text-align:center;margin-top:10px;">
+      <div style="font-size:clamp(24px,3.2vw,44px);font-weight:900;line-height:1.05;letter-spacing:-.03em;color:var(--white);">Pattern OS.<br>The marketplace operating system<br><span style="background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">for every brand we can't serve today.</span></div>
+      <div style="font-size:14px;color:rgba(255,255,255,.32);margin-top:12px;line-height:1.6;">A productized version of what our ecom team already does — creative, marketplace management, ad strategy, and content — layered on PXM with intelligence powered by Pi.<br><span style="color:rgba(255,255,255,.18);">Catalog &middot; P&amp;L &middot; ad rules &middot; customer data &middot; insights &middot; execution. All in one place.</span></div>
+    </div>
+</div></div>
+
+
+<!-- S_WHYNOW: WHY NOW -->
+<div class="scene" id="s_whynow">
+<div class="si" style="max-width:860px;">
+  <div class="tag">Why now</div>
+  <div class="h1">The window<br><span class="b">is open.</span><br><span class="d">Not for long.</span></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:24px;max-width:820px;margin-left:auto;margin-right:auto;opacity:0;transform:translateY(14px);transition:all .7s .12s cubic-bezier(.2,0,0,1);" class="whynow-block">
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 18px;text-align:left;">
+      <div style="font-size:28px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px;">Data loss<br>is permanent.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;">Every brand that builds elsewhere is data Pi never learns from  -  permanently. Pattern OS expands the signal Pi trains on without changing how 3P operates.</div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 18px;text-align:left;">
+      <div style="font-size:28px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px;">Build cost<br>just collapsed.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;">Pi already has a dedicated platform team. The self-serve layer on top doesn't require a separate 50-person eng team  -  Claude changes what's buildable. This competition generated hundreds of shippable ideas.</div>
+    </div>
+
+    <div style="background:var(--card);border:1px solid var(--border);border-radius:6px;padding:22px 18px;text-align:left;">
+      <div style="font-size:28px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;margin-bottom:8px;">The window<br>is closing.</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.4);line-height:1.6;">Salsify and others are expanding into intelligence. Brands that don't find us will build in-house  -  siloing their data forever. Every month we wait, a competitor gets smarter on data that should be ours.</div>
+    </div>
+
+  </div>
+
+  <!-- Urgency callout -->
+  <div style="max-width:600px;margin:14px auto 0;padding:12px 20px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:6px;font-size:14px;font-weight:500;color:rgba(255,255,255,.45);text-align:center;opacity:0;transition:opacity .7s .55s;" class="whynow-block">
+    The market is moving. Every month we wait is data permanently lost and a moat that never gets built.
+  </div>
+</div></div>
+
+<!-- S7: DATA MOAT -->
+<div class="scene" id="s6">
+<div class="si" style="max-width:860px;">
+  <div class="tag">The moat</div>
+  <div class="h1">Deep moats today.<br><span class="b">Pattern OS</span><br><span class="d">makes them deeper.</span></div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:28px;max-width:820px;margin-left:auto;margin-right:auto;align-items:stretch;">
+
+    <!-- Current moats: 3 -->
+    <div style="opacity:0;transform:translateY(14px);transition:all .65s .1s cubic-bezier(.2,0,0,1);border:1px solid rgba(255,255,255,.07);border-radius:8px 0 0 8px;overflow:hidden;" class="rev-bar-wrap">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--grey);text-transform:uppercase;padding:16px 20px 14px;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);">What we have today</div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Pattern Intelligence</div>
+          <div style="font-size:13px;color:var(--grey);">66T data points  &ndash;  up from 47T in 6 months</div>
+        </div>
+        <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Physical logistics</div>
+          <div style="font-size:13px;color:var(--grey);">Inventory ownership &middot; fulfillment &middot; 1.5-day delivery to marketplace</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Operator execution</div>
+          <div style="font-size:13px;color:var(--grey);">10+ years running brands' P&Ls &middot; 200 partners &middot; 70+ marketplaces</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- New moats: 3 -->
+    <div style="opacity:0;transform:translateY(14px);transition:all .65s .28s cubic-bezier(.2,0,0,1);border:1px solid rgba(29,142,255,.2);border-left:none;border-radius:0 8px 8px 0;overflow:hidden;" class="rev-bar-wrap">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;padding:16px 20px 14px;border-bottom:1px solid rgba(29,142,255,.15);background:rgba(29,142,255,.04);">What Pattern OS adds</div>
+      <div style="display:flex;flex-direction:column;">
+        <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Brand's own data</div>
+          <div style="font-size:13px;color:var(--grey);">COGS &middot; true margin &middot; customer LTV  &ndash;  shared to use OS, Pattern retains signal</div>
+        </div>
+        <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Cross-marketplace signal</div>
+          <div style="font-size:13px;color:var(--grey);">Walmart &middot; TikTok Shop &middot; DTC  &ndash;  channels Pattern's 3P model never touches</div>
+        </div>
+        <div style="padding:18px 20px;border-bottom:1px solid rgba(255,255,255,.05);">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Network flywheel</div>
+          <div style="font-size:13px;color:var(--grey);">More brands &rarr; smarter Pi &rarr; better OS &rarr; more brands  &ndash;  compounds forever</div>
+        </div>
+        <div style="padding:18px 20px;">
+          <div style="font-size:15px;font-weight:700;color:var(--white);margin-bottom:3px;">Stickiness  &ndash;  the OS moat</div>
+          <div style="font-size:13px;color:var(--grey);">When a brand runs their entire marketplace operation through Pattern OS, their inventory rules, pricing logic, ad strategy, P&amp;L, and customer data all live there. <span style="color:rgba(255,255,255,.5);font-weight:600;">They don't leave  -  and every day they stay, Pattern owns more of their intelligence.</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bottom callout -->
+  <div style="max-width:820px;margin:14px auto 0;padding:13px 20px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.07);border-radius:6px;font-size:14px;color:rgba(255,255,255,.4);text-align:center;opacity:0;transition:opacity .7s .55s;" class="rev-bar-wrap">
+    No software competitor has ever owned inventory, run a brand's P&L, or operated at this scale. <strong style="color:rgba(255,255,255,.75);">Pattern OS turns every one of these into a permanent data advantage.</strong>
+  </div>
+</div></div>
+
+
+<!-- S8: PI + OS -->
+
+
+<!-- S10: THE ASK -->
+<!-- S3: MARGIN CASE -->
+
+
+<div class="scene" id="s2">
+<div class="si">
+  <div class="tag">The business case</div>
+  <div class="h1">The revenue<br>looks small.<br><span class="b">The profit doesn't.</span></div>
+  <div class="margin-compare" style="display:block;max-width:820px;margin:24px auto 0;">
+
+    <!-- Unified comparison table -->
+    <div style="border:1px solid rgba(255,255,255,.1);border-radius:10px;overflow:hidden;">
+
+      <!-- Header row -->
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.1);">
+        <div style="padding:14px 20px;font-size:11px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.3);text-transform:uppercase;"></div>
+        <div style="padding:14px 20px;border-left:1px solid rgba(255,255,255,.07);">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.14em;color:rgba(255,255,255,.35);text-transform:uppercase;margin-bottom:3px;">3P Reseller</div>
+          <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.55);">FY2024 Actual</div>
+        </div>
+        <div style="padding:14px 20px;border-left:1px solid rgba(29,142,255,.2);background:rgba(29,142,255,.03);">
+          <div style="font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--blue);text-transform:uppercase;margin-bottom:3px;">Pattern OS</div>
+          <div style="font-size:12px;font-weight:700;color:rgba(255,255,255,.55);">Year 1 Target</div>
+        </div>
+      </div>
+
+      <!-- Data rows -->
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Brand partners / subscribers</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:rgba(255,255,255,.7);">~200</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">500&ndash;1,000</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Revenue</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:rgba(255,255,255,.7);">$1.8B</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">$50&ndash;150M</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Revenue per partner</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:rgba(255,255,255,.7);">~$9M</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">~$75&ndash;150K</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Revenue model</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;color:rgba(255,255,255,.5);">Fixed % of GMV we buy</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;color:rgba(255,255,255,.6);">Flat fee + per active ASIN</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Upside participation</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;color:#f87171;">Only if we own more inventory</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;color:#6ee7b7;">As brand grows, so do we</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Additional revenue streams</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;color:rgba(255,255,255,.3);">None</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:12px;color:#6ee7b7;line-height:1.6;">GMV performance share<br>Marketplace expansion fees<br>Execution % of ad spend</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Gross margin</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:rgba(255,255,255,.7);">43.5%</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">75&ndash;80%</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Net margin</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:#f87171;">3.8%</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">~50%+</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;border-bottom:1px solid rgba(255,255,255,.05);">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Net income</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;font-weight:600;color:#f87171;">$68M</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">~$25&ndash;37M net income</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.6fr 1fr 1fr;">
+        <div style="padding:13px 20px;font-size:13px;color:rgba(255,255,255,.4);">Capital requirement</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(255,255,255,.05);font-size:13px;color:#f87171;">Working capital to buy &amp; hold inventory</div>
+        <div style="padding:13px 20px;border-left:1px solid rgba(29,142,255,.1);background:rgba(29,142,255,.02);font-size:13px;font-weight:600;color:#6ee7b7;">None</div>
+      </div>
+
+    </div>
+
+    <!-- Source note -->
+    <div style="margin-top:8px;font-size:12px;color:rgba(255,255,255,.2);text-align:right;">Source: PTRN 10-K FY2024  &ndash;  pre-IPO, no one-time charges &middot; *Software industry median gross margin: 71&ndash;72% (Blossom St., 2025)</div>
+
+  </div>
+</div></div>
+
+
+<!-- S4: TAM -->
+
+<!-- S5: THE SOLUTION -->
+
+<!-- S7: DATA MOAT -->
+<div class="scene" id="s9">
+<div class="si" style="max-width:960px;">
+  <div class="tag">The ask</div>
+  <div class="h1"><span class="b">One decision.</span><br><span class="d">Two very different companies.</span></div>
+
+  <div style="text-align:center;margin-top:16px;">
+    <!-- Upgrade path note -->
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:18px;margin-bottom:4px;opacity:0;transition:opacity .7s .55s;" class="rev-bar-wrap">
+      <div style="font-size:13px;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:8px;">
+        <span style="font-size:12px;font-weight:700;color:var(--white);">Pattern OS</span>
+        <span style="color:rgba(255,255,255,.2);">&rarr;</span>
+        <span style="font-weight:600;color:rgba(255,255,255,.45);">Managed Services</span>
+        <span style="color:rgba(255,255,255,.2);">&rarr;</span>
+        <span style="font-weight:600;color:var(--blue);">3P Accelerator</span>
+        <span style="color:rgba(255,255,255,.2);">&middot;</span>
+        <span style="font-style:italic;">every OS brand is a warm lead for our core model</span>
+      </div>
+    </div>
+    <div class="os-name" style="margin-top:8px;">PATTERN OS</div>
+
+    <div style="max-width:820px;margin:14px auto 0;">
+      <svg viewBox="0 0 780 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block;">
+        <defs>
+          <linearGradient id="g3p2"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D8EFF" stop-opacity=".6"/><stop offset="100%" stop-color="#1D8EFF" stop-opacity=".2"/></linearGradient>
+          <linearGradient id="gos2"  x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7B2FFF" stop-opacity=".95"/><stop offset="100%" stop-color="#7B2FFF" stop-opacity=".5"/></linearGradient>
+          <linearGradient id="gni3b" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1D8EFF" stop-opacity=".5"/><stop offset="100%" stop-color="#1D8EFF" stop-opacity=".15"/></linearGradient>
+          <linearGradient id="gniob" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7B2FFF" stop-opacity=".85"/><stop offset="100%" stop-color="#7B2FFF" stop-opacity=".3"/></linearGradient>
+        </defs>
+
+        <!-- Chart titles -->
+        <text x="40" y="14" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" letter-spacing=".14em">REVENUE — 3P + PATTERN OS (Year 1–5)</text>
+        <text x="420" y="14" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" letter-spacing=".14em">NET INCOME — 3P + PATTERN OS</text>
+
+        <!-- Divider -->
+        <line x1="400" y1="0" x2="400" y2="215" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+
+        <!-- Grid -->
+        <line x1="40" y1="158" x2="342" y2="158" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="36" y="161" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$1B</text>
+        <line x1="40" y1="126" x2="342" y2="126" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="36" y="129" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$2B</text>
+        <line x1="40" y1="94" x2="342" y2="94" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="36" y="97" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$3B</text>
+        <line x1="40" y1="62" x2="342" y2="62" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="36" y="65" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$4B</text>
+        <line x1="40" y1="30" x2="342" y2="30" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="36" y="33" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$5B</text>
+        <line x1="420" y1="155" x2="722" y2="155" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="416" y="158" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$100M</text>
+        <line x1="420" y1="119" x2="722" y2="119" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="416" y="122" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$200M</text>
+        <line x1="420" y1="84" x2="722" y2="84" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="416" y="87" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$300M</text>
+        <line x1="420" y1="48" x2="722" y2="48" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+        <text x="416" y="51" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.2)" text-anchor="end">$400M</text>
+
+        <!-- Bars -->
+        <rect x="40" y="118" width="44" height="72" rx="2" fill="url(#g3p2)"/>
+        <rect x="40" y="113" width="44" height="5" rx="2" fill="url(#gos2)"/>
+        <text x="62" y="109" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$2.3B</text>
+        <text x="62" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 1</text>
+        <rect x="420" y="160" width="44" height="30" rx="2" fill="url(#gni3b)"/>
+        <rect x="420" y="152" width="44" height="8" rx="2" fill="url(#gniob)"/>
+        <text x="442" y="148" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$111M</text>
+        <text x="442" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 1</text>
+        <rect x="102" y="103" width="44" height="87" rx="2" fill="url(#g3p2)"/>
+        <rect x="102" y="98" width="44" height="5" rx="2" fill="url(#gos2)"/>
+        <text x="124" y="94" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$2.8B</text>
+        <text x="124" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 2</text>
+        <rect x="482" y="154" width="44" height="36" rx="2" fill="url(#gni3b)"/>
+        <rect x="482" y="137" width="44" height="17" rx="2" fill="url(#gniob)"/>
+        <text x="504" y="133" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$154M</text>
+        <text x="504" y="148" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle">$50M</text>
+        <text x="504" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 2</text>
+        <rect x="164" y="86" width="44" height="104" rx="2" fill="url(#g3p2)"/>
+        <rect x="164" y="81" width="44" height="5" rx="2" fill="url(#gos2)"/>
+        <text x="186" y="77" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$3.4B</text>
+        <text x="186" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 3</text>
+        <rect x="544" y="146" width="44" height="44" rx="2" fill="url(#gni3b)"/>
+        <rect x="544" y="114" width="44" height="32" rx="2" fill="url(#gniob)"/>
+        <text x="566" y="110" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$214M</text>
+        <text x="566" y="133" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle">$90M</text>
+        <text x="566" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 3</text>
+        <rect x="226" y="69" width="44" height="121" rx="2" fill="url(#g3p2)"/>
+        <rect x="226" y="60" width="44" height="9" rx="2" fill="url(#gos2)"/>
+        <text x="248" y="56" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$4.1B</text>
+        <text x="248" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 4</text>
+        <rect x="606" y="139" width="44" height="51" rx="2" fill="url(#gni3b)"/>
+        <rect x="606" y="85" width="44" height="54" rx="2" fill="url(#gniob)"/>
+        <text x="628" y="81" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$297M</text>
+        <text x="628" y="115" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle">$153M</text>
+        <text x="628" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 4</text>
+        <rect x="288" y="53" width="44" height="137" rx="2" fill="url(#g3p2)"/>
+        <rect x="288" y="39" width="44" height="14" rx="2" fill="url(#gos2)"/>
+        <text x="310" y="35" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$4.7B</text>
+        <text x="310" y="49" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle">$459M</text>
+        <text x="310" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 5</text>
+        <rect x="668" y="133" width="44" height="57" rx="2" fill="url(#gni3b)"/>
+        <rect x="668" y="52" width="44" height="81" rx="2" fill="url(#gniob)"/>
+        <text x="690" y="48" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="rgba(255,255,255,.55)" text-anchor="middle">$393M</text>
+        <text x="690" y="95" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="rgba(255,255,255,.9)" text-anchor="middle">$230M</text>
+        <text x="690" y="208" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,.3)" text-anchor="middle">Yr 5</text>
+
+        <!-- Legend -->
+        <rect x="40" y="218" width="10" height="8" rx="1" fill="url(#g3p2)"/>
+        <text x="55" y="225" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.38)">3P Accelerator</text>
+        <rect x="160" y="218" width="10" height="8" rx="1" fill="url(#gos2)"/>
+        <text x="175" y="225" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.38)">Pattern OS</text>
+        <text x="420" y="225" font-family="Inter,sans-serif" font-size="14" fill="rgba(255,255,255,.22)">3P @3.8% margin &middot; OS @50% margin &middot; 3P: 25%&rarr;13% &middot; OS: 100/80/70/50% growth</text>
+      </svg>
+    </div>
+
+    <!-- Valuation re-rate visual -->
+    <div style="max-width:820px;margin:18px auto 0;opacity:0;transition:opacity .7s .65s;" class="rev-bar-wrap">
+      <div style="font-size:11px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.25);text-transform:uppercase;text-align:center;margin-bottom:14px;">Public Market Valuation Impact</div>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:0;align-items:stretch;">
+
+        <!-- Today -->
+        <div style="background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.08);border-radius:8px 0 0 8px;padding:18px 20px;">
+          <div style="font-size:10px;letter-spacing:.18em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:12px;">Pattern Today</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div><div style="font-size:28px;font-weight:900;color:rgba(255,255,255,.6);line-height:1;">~$2.2B</div><div style="font-size:12px;color:var(--grey);margin-top:2px;">market cap</div></div>
+            <div><div style="font-size:20px;font-weight:700;color:rgba(255,255,255,.45);line-height:1;">0.9x</div><div style="font-size:12px;color:var(--grey);margin-top:2px;">revenue multiple</div></div>
+            <div style="margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:rgba(255,255,255,.28);line-height:1.6;">Priced as a capital-intensive reseller. Low margin, high inventory, no software revenue.</div>
+          </div>
+        </div>
+
+        <!-- Arrow -->
+        <div style="display:flex;align-items:center;justify-content:center;padding:0 16px;flex-shrink:0;">
+          <div style="text-align:center;">
+            <div style="font-size:28px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-weight:900;">&rarr;</div>
+            <div style="font-size:10px;letter-spacing:.12em;color:var(--grey);text-transform:uppercase;margin-top:6px;white-space:nowrap;">Yr 5</div>
+          </div>
+        </div>
+
+        <!-- Year 5 -->
+        <div style="background:rgba(29,142,255,.04);border:1px solid rgba(29,142,255,.2);border-radius:0 8px 8px 0;padding:18px 20px;">
+          <div style="font-size:10px;letter-spacing:.18em;color:var(--blue);text-transform:uppercase;margin-bottom:12px;">Pattern + OS · Year 5</div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            <div><div style="font-size:28px;font-weight:900;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;">~$9&ndash;10B</div><div style="font-size:12px;color:var(--grey);margin-top:2px;">projected market cap</div></div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.08em;">3P &nbsp;$4.3B &times; 1.2x</div>
+              <div style="font-size:16px;font-weight:700;color:rgba(255,255,255,.6);">= $5.2B</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="font-size:11px;color:rgba(255,255,255,.3);letter-spacing:.08em;">OS &nbsp;$459M &times; 6x &nbsp;(conservative SaaS)</div>
+              <div style="font-size:16px;font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">= $2.8B</div>
+            </div>
+            <div style="padding-top:8px;border-top:1px solid rgba(29,142,255,.15);font-size:11px;color:rgba(255,255,255,.25);">Today: 0.9x revenue (reseller). With OS: blended ~1.9x on $4.7B combined.</div>
+          </div>
+        </div>
+
+      </div>
+      <div style="text-align:center;margin-top:8px;font-size:10px;color:rgba(255,255,255,.18);letter-spacing:.06em;">Illustrative &middot; 3P valued at 1.2x revenue (reseller re-rate) &middot; OS valued at 6x revenue (conservative SaaS median) &middot; PTRN today ~0.9x revenue</div>
+    </div>
+
+    <div class="final-sub">3P @3.8% margin &middot; OS @50% margin &middot; 3P growth 25%&rarr;13% &middot; OS: $50M Yr1 compounding 100/80/70/50%</div>
+
+  <div style="text-align:center;margin-top:22px;"></div>
+</div></div></div>
+
+<!-- S_BUILD: HOW WE BUILD IT -->
+<div class="scene" id="s_build">
+<div class="si" style="max-width:940px;padding:40px 48px 60px;">
+
+  <div style="font-size:11px;font-weight:600;letter-spacing:.22em;color:rgba(29,142,255,.7);text-transform:uppercase;margin-bottom:12px;">The build</div>
+  <div style="font-size:clamp(26px,3.5vw,46px);font-weight:900;line-height:1.05;letter-spacing:-.025em;color:rgba(255,255,255,.95);margin-bottom:24px;">Small team. Incredible base.<br><span style="background:linear-gradient(90deg,#1D8EFF,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Fast to market.</span></div>
+
+  <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:16px;text-align:left;">
+
+    <div style="display:flex;flex-direction:column;gap:12px;">
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:10px;">The team &nbsp;&middot;&nbsp; 8 people</div>
+        <div style="display:flex;flex-direction:column;gap:9px;">
+          <div style="display:flex;gap:10px;">
+            <div style="min-width:24px;height:24px;border-radius:50%;background:rgba(29,142,255,.2);border:1px solid rgba(29,142,255,.4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#1D8EFF;flex-shrink:0;">3</div>
+            <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);">Strategy &amp; product</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Ecom management leads &middot; Claude-accelerated &middot; gathers input org-wide &middot; hands off when proven</div></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="min-width:24px;height:24px;border-radius:50%;background:rgba(123,47,255,.2);border:1px solid rgba(123,47,255,.4);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#a78bfa;flex-shrink:0;">4</div>
+            <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);">Engineers</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Centralised, not siloed &middot; build on Pi + PXM &middot; brand dashboard, data ingestion, insight surfaces</div></div>
+          </div>
+          <div style="display:flex;gap:10px;">
+            <div style="min-width:24px;height:24px;border-radius:50%;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.3);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#6ee7b7;flex-shrink:0;">1</div>
+            <div><div style="font-size:13px;font-weight:600;color:rgba(255,255,255,.9);">Brand success</div><div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Pilot onboarding &middot; data integration &middot; feedback to strategy</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:16px;">
+        <div style="font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:10px;">Cost &amp; ROI</div>
+        <div style="display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">Personnel (8 FTE)</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$2.0M / yr</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">Cloud infra + API</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$0.3M / yr</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">SOC 2 + security</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$0.2M / yr</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">Brand onboarding</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$0.2M / yr</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;border-top:1px solid rgba(255,255,255,.08);margin-top:3px;padding-top:4px;"><span style="color:rgba(255,255,255,.45);">Year 1 total</span><span style="color:#1D8EFF;font-weight:700;">~$2.7M</span></div>
+          <div style="height:4px;"></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">3-yr build cost</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$10M</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">Yr 1 revenue (200 subs)</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~$18M</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;"><span style="color:rgba(255,255,255,.45);">Break-even</span><span style="color:rgba(255,255,255,.85);font-weight:600;">~Month 18</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;border-top:1px solid rgba(110,231,183,.2);margin-top:3px;padding-top:4px;"><span style="color:rgba(255,255,255,.45);">Yr 3 net income @50%</span><span style="color:#6ee7b7;font-weight:700;">~$45M</span></div>
+          <div style="height:6px;"></div>
+          <div style="background:rgba(29,142,255,.08);border:1px solid rgba(29,142,255,.2);border-radius:6px;padding:10px 12px;margin-top:2px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;">
+              <span style="font-size:10px;font-weight:600;letter-spacing:.12em;color:rgba(29,142,255,.7);text-transform:uppercase;">IRR</span>
+              <span style="font-size:22px;font-weight:900;background:linear-gradient(90deg,#1D8EFF,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">231%</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,.35);">
+              <span>5-yr return on capital</span><span style="color:rgba(255,255,255,.6);font-weight:600;">6.7x</span>
+            </div>
+            <div style="font-size:10px;color:rgba(255,255,255,.22);margin-top:3px;">Cash flows: -$2.7M, -$3.5M, +$20M, +$44M, +$82M</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:8px;padding:18px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.3);text-transform:uppercase;margin-bottom:16px;">Timeline to commercial launch</div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+
+        <div style="display:grid;grid-template-columns:50px 1fr;gap:10px;padding-bottom:14px;">
+          <div style="text-align:right;padding-top:3px;font-size:11px;font-weight:700;color:#1D8EFF;">Q2 26</div>
+          <div style="border-left:2px solid rgba(29,142,255,.5);padding:2px 0 0 14px;position:relative;">
+            <div style="position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:#1D8EFF;"></div>
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">Strategy sprint</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Scope &middot; data model &middot; pricing &middot; Claude-accelerated</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:50px 1fr;gap:10px;padding-bottom:14px;">
+          <div style="text-align:right;padding-top:3px;font-size:11px;font-weight:700;color:rgba(29,142,255,.7);">Q3 26</div>
+          <div style="border-left:2px solid rgba(29,142,255,.3);padding:2px 0 0 14px;position:relative;">
+            <div style="position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:rgba(29,142,255,.7);"></div>
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">Architecture</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Pi API layer &middot; PXM extension &middot; dashboard foundations</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:50px 1fr;gap:10px;padding-bottom:14px;">
+          <div style="text-align:right;padding-top:3px;font-size:11px;font-weight:700;color:rgba(123,47,255,.9);">Q4 26</div>
+          <div style="border-left:2px solid rgba(123,47,255,.4);padding:2px 0 0 14px;position:relative;">
+            <div style="position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:rgba(123,47,255,.9);"></div>
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">MVP + pilots</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">5&ndash;10 brands &middot; Essentials tier live &middot; core insights</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:50px 1fr;gap:10px;padding-bottom:14px;">
+          <div style="text-align:right;padding-top:3px;font-size:11px;font-weight:700;color:rgba(123,47,255,.7);">Q1 27</div>
+          <div style="border-left:2px solid rgba(123,47,255,.3);padding:2px 0 0 14px;position:relative;">
+            <div style="position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:rgba(123,47,255,.7);"></div>
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">Growth tier beta</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">Execution module &middot; 25&ndash;50 brands</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:50px 1fr;gap:10px;">
+          <div style="text-align:right;padding-top:3px;font-size:11px;font-weight:700;color:#6ee7b7;">Q2 27</div>
+          <div style="border-left:2px solid rgba(110,231,183,.4);padding:2px 0 0 14px;position:relative;">
+            <div style="position:absolute;left:-5px;top:5px;width:8px;height:8px;border-radius:50%;background:#6ee7b7;"></div>
+            <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.9);">Commercial launch</div>
+            <div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:1px;">All three tiers &middot; 200 subscribers target</div>
+            <div style="margin-top:8px;display:inline-block;background:rgba(110,231,183,.1);border:1px solid rgba(110,231,183,.3);border-radius:4px;padding:3px 10px;font-size:10px;color:#6ee7b7;font-weight:600;letter-spacing:.06em;">12 MONTHS FROM GREENLIGHT</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div></div>
+
+<div class="scene" id="s_wrap">
+<div class="si" style="padding:40px 60px;">
+
+  <div style="max-width:800px;margin:0 auto;text-align:center;">
+
+    <div style="font-size:11px;font-weight:600;letter-spacing:.28em;color:rgba(255,255,255,.18);text-transform:uppercase;margin-bottom:40px;">Pattern OS &nbsp;&middot;&nbsp; Innovation Cup 2026</div>
+
+    <div style="font-size:clamp(32px,4.8vw,68px);font-weight:900;line-height:1.0;letter-spacing:-.035em;color:rgba(255,255,255,.28);margin-bottom:16px;">200 brands.</div>
+    <div style="font-size:clamp(32px,4.8vw,68px);font-weight:900;line-height:1.0;letter-spacing:-.035em;margin-bottom:16px;background:linear-gradient(90deg,#1D8EFF,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">50,000 waiting.</div>
+
+    <div style="width:48px;height:2px;background:linear-gradient(90deg,#1D8EFF,#7B2FFF);margin:32px auto;border-radius:2px;opacity:.6;"></div>
+
+    <div style="font-size:clamp(18px,2.2vw,28px);font-weight:400;line-height:1.5;color:rgba(255,255,255,.5);max-width:600px;margin:0 auto 40px;">
+      The intelligence is built.<br>
+      The infrastructure exists.<br>
+      The window is open.
+    </div>
+
+    <div style="font-size:clamp(28px,4vw,54px);font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#1D8EFF,#7B2FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">PATTERN OS</div>
+
+  </div>
+
+</div>
+
+
+<script>
+const TOTAL=10;
+const NAR=[
+  "Expanding Pattern into a product that reaches all ecommerce brands.",
+
+  "Pattern has built the best 3P accelerator in the world. In 2025 we grew 39% to 2.5 billion dollars, with 124% net revenue retention. We own the logistics, we own the execution, and by any measure it's a world-class operation.",
+
+  "But it only works for a small portion of the market. Margins collapse outside high-margin products. Our physical model has a hard time flexing for seasonal or heavy goods. And it's all or nothing — the only way any brand can access our intelligence is in a full partnership. The result: 40% churn by Year 2, 50,000 brands we can't reach, and 66 trillion data points generating value for only 200 brands.",
+
+  "The solution is Pattern OS. A full marketplace operating system that makes economic sense for any ecommerce brand regardless of size or category. It is a productized version of what our ecom team already does — creative, marketplace management, ad strategy, and content — layered on PXM with intelligence powered by Pi. Brands run their catalog, P&L, ad rules, and customer data through it. The more embedded it becomes, the harder it is to leave.",
+
+  "The right moment is now. Every brand we lose is data our intelligence never trains on — permanently. The cost to build has fallen dramatically. And the window is quickly closing — competitors are expanding into intelligence, and brands that don't find us will build in-house and silo their data forever.",
+
+  "Pattern enters this market with moats no software competitor can buy — 66 trillion data points, physical logistics we own, and ten years of operator execution. Pattern OS deepens all of them. We capture brand P&L and customer data 3P never sees, cross-marketplace signals from Walmart and TikTok Shop, and every new brand makes the intelligence better for all of them. When a brand's entire operation lives in Pattern OS, they don't switch.",
+
+  "The business case is obvious. 3.8% net margin today, capital-intensive to grow. Pattern OS runs at over 50% net margin with no working capital required — plus revenue streams the 3P model simply can't access. The upside compounds in ways the core model structurally cannot.",
+
+  "Pattern today trades at 0.9 times revenue — priced like a reseller. Pattern OS changes that. 3P at 1.2 times, OS at 6 times conservative SaaS — that math gets to roughly 8 billion dollars by Year 5 against today's 2.2. It's what turns Pattern from a great reseller into a platform company.",
+
+  "The good news is we already have everything we need to build this. A small strategy team led by ecom management uses Claude to iterate rapidly, then hands off to a centralised engineering team building on top of Pi and PXM. Eight people total, 10 million dollars over three years, 12 months to commercial launch. Break-even in under 18 months, and by Year 3 the cumulative net income is over 5 times the total build cost. The IRR on this investment is north of 200 percent.",
+
+  "Pattern built the world's best ecommerce operating model. Pattern OS is the world's best ecommerce operating system. This is the next chapter."
+];
+// Timing now driven by speech end, not fixed durations
+
+// ── SPEECH ENGINE ──────────────────────────────────
+const synth = window.speechSynthesis;
+let speechOn = true;
+let voices = [];
+
+function loadVoices(){
+  voices = synth.getVoices().filter(v => v.lang.startsWith('en'));
+  buildVoiceMenu();
+}
+if(synth.onvoiceschanged !== undefined) synth.onvoiceschanged = loadVoices;
+loadVoices();
+
+function buildVoiceMenu(){
+  const sel = document.getElementById('voiceSel');
+  if(!sel || voices.length === 0) return;
+  sel.innerHTML = '';
+  voices.forEach((v,i) => {
+    const opt = document.createElement('option');
+    opt.value = i;
+    opt.textContent = v.name.replace(/Microsoft |Google /g,'').substring(0,28);
+    if(v.name.toLowerCase().includes('samantha') || v.name.toLowerCase().includes('zira') || v.name.toLowerCase().includes('aria') || v.name.toLowerCase().includes('jenny')) opt.selected = true;
+    sel.appendChild(opt);
+  });
+}
+
+let _safetyTimer = null;
+function speak(text, onDone){
+  if(!speechOn || !text){
+    if(onDone){
+      const words = text ? text.split(/\s+/).length : 0;
+      const ms = Math.max(3000, Math.round(words / 115 * 60000) + 1000);
+      _safetyTimer = setTimeout(onDone, ms);
+    }
+    return;
+  }
+  synth.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  const sel = document.getElementById('voiceSel');
+  if(sel && voices[sel.value]) utt.voice = voices[sel.value];
+  utt.rate = 0.88;
+  utt.pitch = 1.0;
+  utt.volume = 1.0;
+  if(onDone){
+    const totalWords = text.split(/\s+/).length;
+    let lastWordIndex = 0;        // track furthest word boundary seen
+    let fired = false;
+    const fire = () => {
+      if(fired) return;
+      fired = true;
+      clearTimeout(_safetyTimer);
+      _safetyTimer = null;
+      onDone();
+    };
+    // Track word position via boundary events — most reliable signal available
+    utt.onboundary = (e) => {
+      if(e.name === 'word') lastWordIndex++;
+    };
+    utt.onend = () => {
+      // Only trust onend if we are near the end of the text
+      // (lastWordIndex >= 90% of words, or Chrome didn't fire boundaries)
+      const pct = lastWordIndex / totalWords;
+      if(lastWordIndex === 0 || pct >= 0.88){
+        // Either boundaries not supported or we're genuinely near the end
+        setTimeout(fire, 350);
+      } else {
+        // onend fired too early — estimate remaining words and wait
+        const wordsLeft = totalWords - lastWordIndex;
+        const msLeft = Math.round(wordsLeft / 115 * 60000) + 350;
+        _safetyTimer = setTimeout(fire, msLeft);
+      }
+    };
+    utt.onerror = fire;
+    // Absolute fallback: 1.8x expected duration
+    const maxMs = Math.round(totalWords / 115 * 60000) * 1.8 + 2000;
+    _safetyTimer = setTimeout(fire, maxMs);
+  }
+  synth.speak(utt);
+}
+
+function toggleSpeech(){
+  speechOn = !speechOn;
+  const btn = document.getElementById('speakBtn');
+  if(!speechOn){ synth.cancel(); btn.style.background='rgba(7,10,18,.9)'; btn.style.borderColor='rgba(29,142,255,.22)'; btn.title='Narration off'; btn.textContent='🔇'; }
+  else { btn.style.background='rgba(29,142,255,.18)'; btn.style.borderColor='var(--blue)'; btn.title='Narration on'; btn.textContent='🔊'; speak(NAR[cur], scheduleNext); }
+}
+// ───────────────────────────────────────────────────
+
+let cur=0, playing=false, timer=null;
+const sceneIds=['s0','s1','s1b','s_intro','s_whynow','s6','s2','s9','s_build','s_wrap'];
+const scenes=sceneIds.map(id=>{
+  const el=document.getElementById(id);
+  if(!el) console.warn('Scene not found:',id);
+  return el;
+});
+const ctEl=document.getElementById('ct'),ntEl=document.getElementById('nt');
+const pgEl=document.getElementById('pg'),pbEl=document.getElementById('pb');
+const dotsEl=document.getElementById('dots'),flEl=document.getElementById('fl');
+
+for(let i=0;i<TOTAL;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' on':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+function scheduleNext(){
+  if(!playing) return;
+  timer = setTimeout(()=>{
+    if(!playing) return;
+    if(cur < TOTAL-1) goTo(cur+1);
+    else { playing=false; pbEl.innerHTML='&#9654;'; }
+  }, 0);
+}
+
+function goTo(n){
+  if(n<0||n>=TOTAL)return;
+  clearTimeout(timer);
+  clearTimeout(_safetyTimer);
+  _safetyTimer=null;
+  synth.cancel();
+  if(scenes[cur]) scenes[cur].classList.remove('on');
+  cur=n;
+  if(scenes[cur]) scenes[cur].classList.add('on');
+  ctEl.textContent=String(cur+1).padStart(2,'0')+' / '+String(TOTAL).padStart(2,'0');
+  ntEl.textContent=NAR[cur];
+  pgEl.style.width=((cur+1)/TOTAL*100)+'%';
+  document.querySelectorAll('.dot').forEach((d,i)=>d.classList.toggle('on',i===cur));
+  flEl.style.opacity='.04';
+  setTimeout(()=>flEl.style.opacity='0',140);
+  document.getElementById('a1').style.opacity='1';
+  document.getElementById('a2').style.opacity='1';
+  const fn=document.querySelector('.funnel-note');
+  if(fn) fn.style.opacity=cur===9?'1':'0';
+  const od=document.querySelector('.os-def-block');
+  if(od) od.style.opacity='1';
+
+  const wn=document.querySelectorAll('.whynow-block');
+  wn.forEach(el=>el.style.opacity=cur===4?'1':'0');
+  // Speak, then schedule next slide only after speech finishes
+  speak(NAR[cur], playing ? scheduleNext : null);
+}
+
+function startFromOverlay(){
+  const ov = document.getElementById('playOverlay');
+  if(!ov) return;
+  ov.style.transition = 'opacity .4s';
+  ov.style.opacity = '0';
+  setTimeout(()=>{ ov.style.display='none'; }, 420);
+  // Ensure speech is on
+  speechOn = true;
+  const btn = document.getElementById('speakBtn');
+  if(btn){ btn.style.background='rgba(29,142,255,.18)'; btn.style.borderColor='var(--blue)'; btn.title='Narration on'; btn.textContent='🔊'; }
+  // Start playing
+  if(!playing){
+    playing = true;
+    pbEl.innerHTML='&#9208;';
+    speak(NAR[cur], scheduleNext);
+  }
+}
+
+function togglePlay(){
+  playing=!playing;
+  pbEl.innerHTML=playing?'&#9208;':'&#9654;';
+  if(playing){
+    // If speech is on, the onend callback handles advance.
+    // If speech is off, fall back to a generous fixed timer.
+    speak(NAR[cur], scheduleNext);
+  } else {
+    clearTimeout(timer);
+    synth.cancel();
+  }
+}
+
+const curEl=document.getElementById('cur');
+document.addEventListener('mousemove',e=>{
+  curEl.style.left=(e.clientX-3)+'px';
+  curEl.style.top=(e.clientY-3)+'px';
+  const x=(e.clientX/window.innerWidth-.5)*16,y=(e.clientY/window.innerHeight-.5)*16;
+  document.getElementById('a1').style.transform=`translate(${x}px,${y}px)`;
+  document.getElementById('a2').style.transform=`translate(${-x}px,${-y}px)`;
+});
+
+pbEl.onclick=togglePlay;
+document.getElementById('prev').onclick=()=>goTo(cur-1);
+document.getElementById('next').onclick=()=>goTo(cur+1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();goTo(cur+1);}
+  if(e.key==='ArrowLeft')goTo(cur-1);
+  if(e.key==='p'||e.key==='P')togglePlay();
+});
+
+
+// ── MUSIC ENGINE ──────────────────────────────────
+const bgMusic = document.getElementById('bgMusic');
+let mpPlaying = false;
+
+bgMusic.volume = 0.18;
+
+function mpLoad(input){
+  const file = input.files[0];
+  if(!file) return;
+  bgMusic.src = URL.createObjectURL(file);
+  document.getElementById('mp-label').textContent = file.name.replace(/\.mp3$/i,'').substring(0,24);
+  bgMusic.play();
+  mpPlaying = true;
+  document.getElementById('mpBtn').textContent = '⏸';
+}
+
+function mpToggle(){
+  if(!bgMusic.src){ alert('Click the 💾 icon to load an MP3 file first.\n\nGrab a free track from pixabay.com/music/search/corporate+ambient'); return; }
+  if(mpPlaying){ bgMusic.pause(); document.getElementById('mpBtn').textContent = '▶'; mpPlaying=false; }
+  else { bgMusic.play(); document.getElementById('mpBtn').textContent = '⏸'; mpPlaying=true; }
+}
+
+function mpVol(v){
+  bgMusic.volume = parseFloat(v);
+  // update track fill
+  const pct = (v * 100).toFixed(0);
+  document.getElementById('mp-vol').style.background = `linear-gradient(to right,var(--blue) ${pct}%,rgba(255,255,255,.12) ${pct}%)`;
+}
+
+// Duck music when speech plays
+const origSpeak = speak;
+window.speak = function(text, onDone){
+  if(mpPlaying && bgMusic.volume > 0.06){
+    const duck = bgMusic.volume;
+    bgMusic.volume = 0.05;
+    const wrappedDone = () => {
+      bgMusic.volume = duck;
+      if(onDone) onDone();
+    };
+    origSpeak(text, wrappedDone);
+  } else {
+    origSpeak(text, onDone);
+  }
+};
+// ─────────────────────────────────────────────────
+
+goTo(0);
+
+// Show voice panel on hover over speak button
+const speakBtn = document.getElementById('speakBtn');
+const vp = document.getElementById('voicePanel');
+speakBtn.addEventListener('mouseenter', () => { vp.style.opacity='1'; vp.style.pointerEvents='all'; });
+speakBtn.addEventListener('mouseleave', () => setTimeout(()=>{ if(!vp.matches(':hover')){ vp.style.opacity='0'; vp.style.pointerEvents='none'; }}, 200));
+vp.addEventListener('mouseleave', () => { vp.style.opacity='0'; vp.style.pointerEvents='none'; });
+
+// Stop speech when tab hidden
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) synth.cancel(); });
+</script>
+</body>
+</html>
